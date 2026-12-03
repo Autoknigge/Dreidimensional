@@ -165,7 +165,7 @@
         "shadow": "Übermäßige Vorsicht, starres Regeldenken, Zweifel an abweichenden Vorgehensweisen und die Tendenz, Sicherheit durch Kontrolle herstellen zu wollen."
       },
       "621": {
-        "name": "Der fürsorgliche Sicherheitsgeber",
+        "name": "Der fürsorgliche Rückhalt",
         "tag": "",
         "lead": "Sicherheit zuerst (6 als Ausgangspunkt)",
         "lead_text": "Der Ausgangspunkt ist das Bedürfnis nach Sicherheit, Orientierung und Verlässlichkeit. Die Varianten unterscheiden sich darin, ob Sicherheit eher durch Regeln und Ordnung oder durch persönliche Unterstützung entsteht.",
@@ -319,7 +319,7 @@
         "shadow": "Leistungsdruck, übermäßige Selbstoptimierung, Ungeduld mit Fehlern und die Tendenz, den eigenen Wert an Ergebnissen und Kompetenz festzumachen."
       },
       "351": {
-        "name": "Der prinzipientreue Leistungsexperte",
+        "name": "Der prinzipientreue Qualitätsexperte",
         "tag": "",
         "lead": "Leistung zuerst (3 als Ausgangspunkt)",
         "lead_text": "Die zentrale Motivation ist, wirksam zu sein, Ziele zu erreichen und Kompetenz unter Beweis zu stellen. Qualität und Wissen bestimmen, wie dieser Erfolg zustande kommt.",
@@ -846,7 +846,7 @@
         "shadow": "\n• Kann Hilfe mit Kontrolle verbinden\n• Neigt möglicherweise dazu, anderen Entscheidungen abzunehmen\n• Kann die eigenen Grenzen und Bedürfnisse übergehen\n• Wirkt mitunter bestimmender, als es seiner fürsorglichen Absicht entspricht"
       },
       "528": {
-        "name": "Der wissensbasierte Unterstützer",
+        "name": "Der kenntnisreiche Fürsprecher",
         "tag": "",
         "lead": "Wissen zuerst (5 als Ausgangspunkt)",
         "lead_text": "Das Verstehen und die eigenständige Beurteilung einer Situation bilden den Ausgangspunkt. Fürsorge und Durchsetzung ergänzen die analytische Grundhaltung.",
@@ -923,7 +923,7 @@
         "shadow": "\n• Kann sich zu stark auf die Probleme anderer konzentrieren\n• Neigt dazu, eigene Bedürfnisse zu vernachlässigen\n• Zieht sich bei Überforderung zurück, statt aktiv zu handeln\n• Kann glauben, durch Nützlichkeit persönliche Verbundenheit sichern zu müssen"
       },
       "295": {
-        "name": "Der stille Menschenfreund",
+        "name": "Der zurückhaltende Menschenfreund",
         "tag": "",
         "lead": "2 als Ausgangspunkt (der fürsorgliche Problemlöser)",
         "lead_text": "Der Mensch möchte helfen, unterstützen und persönliche Verbundenheit herstellen.",
@@ -962,7 +962,7 @@
         "shadow": "\n• Kann sich emotional und praktisch zu weit zurückziehen\n• Neigt dazu, Konflikte und Entscheidungen zu vermeiden\n• Kann Probleme zwar verstehen, aber zu wenig handeln\n• Hat möglicherweise Schwierigkeiten, eigene Bedürfnisse und Standpunkte deutlich zu machen"
       },
       "925": {
-        "name": "Der stille Helfer",
+        "name": "Der bescheidene Helfer",
         "tag": "",
         "lead": "9 als Ausgangspunkt (der friedvolle Problemlöser)",
         "lead_text": "Der Mensch möchte Frieden, innere Ruhe und ein ausgeglichenes Miteinander.",
@@ -975,7 +975,7 @@
         "shadow": "\n• Kann eigene Wünsche und Bedürfnisse zurückstellen\n• Vermeidet notwendige Auseinandersetzungen\n• Neigt dazu, sich in die Probleme anderer hineinzuziehen\n• Kann bei Überforderung passiv werden und notwendige Schritte aufschieben"
       },
       "952": {
-        "name": "Der unabhängige Friedensstifter",
+        "name": "Der unabhängige Ausgleicher",
         "tag": "",
         "lead": "9 als Ausgangspunkt (der friedvolle Problemlöser)",
         "lead_text": "Der Mensch möchte Frieden, innere Ruhe und ein ausgeglichenes Miteinander.",
@@ -1065,7 +1065,7 @@
         "shadow": "\n• Kann überfürsorglich oder bevormundend werden\n• Neigt dazu, Konflikte schnell und direkt auszutragen\n• Kann anderen die eigene Stärke und Entschlossenheit abverlangen\n• Reagiert empfindlich auf Verrat oder Illoyalität"
       },
       "862": {
-        "name": "Der beschützende Wahrheitsverteidiger",
+        "name": "Der loyale Gerechtigkeitswächter",
         "tag": "",
         "lead": "8 als Ausgangspunkt (der kraftvolle Beschützer)",
         "lead_text": "Der Mensch möchte unabhängig sein, Einfluss nehmen und seine Stärke selbstbestimmt einsetzen.",
@@ -1142,7 +1142,7 @@
         "shadow": "\n• Kann Zweifel und Unsicherheiten zu lange mit sich herumtragen\n• Neigt dazu, Entscheidungen aufzuschieben\n• Vermeidet Konflikte, obwohl Klarheit notwendig wäre\n• Kann sich zu stark an vertraute Menschen und Strukturen binden"
       },
       "926": {
-        "name": "Der friedvolle Fürsorger",
+        "name": "Der gütige Fürsorger",
         "tag": "",
         "lead": "9 als Ausgangspunkt (der friedvolle Samariter)",
         "lead_text": "Der Mensch möchte Frieden, Zugehörigkeit und ein ausgeglichenes Miteinander.",
@@ -1322,7 +1322,7 @@
         "shadow": "\n• Kann Konflikte und unangenehme Entscheidungen aufschieben\n• Neigt dazu, Probleme zu verharmlosen\n• Verliert sich möglicherweise in angenehmen Aktivitäten\n• Passt sich an, statt eigene Standpunkte deutlich zu vertreten"
       },
       "927": {
-        "name": "Der friedvolle Unterstützer",
+        "name": "Der sanfte Unterstützer",
         "tag": "",
         "lead": "9 als Ausgangspunkt (der harmonische Peacemaker)",
         "lead_text": "Der Mensch möchte Frieden, Stabilität und ein unkompliziertes Miteinander.",
@@ -1515,7 +1515,7 @@
         "shadow": "Die eigene Zielstrebigkeit kann hinter dem Wunsch nach Ruhe zurücktreten. Entscheidungen werden möglicherweise vertagt, wenn sie unangenehme Veränderungen mit sich bringen. Auch die eigenen Gefühle und Wünsche können zu wenig Aufmerksamkeit erhalten."
       },
       "953": {
-        "name": "Der stille Denker",
+        "name": "Der zurückgezogene Beobachter",
         "tag": "",
         "lead": "9 zuerst (Der friedensorientierte Denker)",
         "lead_text": "Innere Ruhe, Ausgeglichenheit und ein unkompliziertes Leben stehen im Vordergrund. Leistung und Wissen unterstützen den Wunsch nach Stabilität und Selbstständigkeit.",
@@ -1579,7 +1579,7 @@
         "shadow": "Misstrauen kann zu übermäßiger Kontrolle und vorschnellen Verdächtigungen führen. Die Verbindung von Wachsamkeit und Durchsetzungskraft kann dazu verleiten, Konflikte zu früh als Bedrohung zu interpretieren."
       },
       "683": {
-        "name": "Der prinzipientreue Kämpfer",
+        "name": "Der unbeirrbare Verteidiger",
         "tag": "",
         "lead": "6 zuerst (Der loyalitätsorientierte Wahrheitskämpfer)",
         "lead_text": "Vertrauen, Sicherheit und Aufrichtigkeit stehen im Vordergrund. Leistung und Durchsetzungskraft dienen dazu, Verlässlichkeit herzustellen und die eigenen Werte zu verteidigen.",
@@ -1592,7 +1592,7 @@
         "shadow": "Die Verbindung von Misstrauen und Konfrontationsbereitschaft kann zu einer kämpferischen Grundhaltung führen. Manchmal wird zu schnell zwischen Freund und Gegner unterschieden. Der Wunsch, sich zu behaupten, kann sachliche Differenzen unnötig verschärfen."
       },
       "836": {
-        "name": "Der durchsetzungsstarke Leistungskämpfer",
+        "name": "Der durchsetzungsstarke Kämpfer",
         "tag": "",
         "lead": "8 zuerst (Der durchsetzungsstarke Gerechtigkeitsverteidiger)",
         "lead_text": "Selbstbestimmung, Schutz und Widerstand gegen ungerechte Macht stehen im Vordergrund. Leistung und Loyalität ergänzen den Willen, Einfluss zu nehmen und die eigenen Überzeugungen zu verteidigen.",
@@ -1630,7 +1630,7 @@
     "orders_note": "Die erste Zahl zeigt innerhalb dieses Arbeitsmodells die Grundausrichtung, die zweite, wodurch sie besonders geprägt wird, die dritte ergänzt sie. Das ist ein Arbeitsmodell, keine offizielle Typenlehre. Die Nuancierungen („Ein … Mensch, der …“) hat Claude aus den vorhandenen Texten abgeleitet und ergänzt; sie stammen nicht aus Marcs Vorlage und sind zu prüfen.",
     "orders": {
       "369": {
-        "name": "Der erfolgsorientierte Mediator",
+        "name": "Der erfolgsorientierte Brückenbauer",
         "tag": "",
         "lead": "3 zuerst (Der erfolgsorientierte Mediator)",
         "lead_text": "Leistung, Anerkennung und die Erfüllung sozialer Erwartungen stehen im Vordergrund. Sicherheit und Harmonie unterstützen den Wunsch, erfolgreich zu sein und als geschätzter Mensch wahrgenommen zu werden.",
@@ -1656,7 +1656,7 @@
         "shadow": "Die starke Orientierung an Harmonie und Sicherheit kann dazu führen, dass eigene Wünsche und Zweifel nicht offen ausgesprochen werden. Entscheidungen werden möglicherweise hinausgeschoben, wenn sie das soziale Gleichgewicht gefährden könnten."
       },
       "639": {
-        "name": "Der verantwortungsbewusste Werteverfechter",
+        "name": "Der verantwortungsbewusste Loyalist",
         "tag": "",
         "lead": "6 zuerst (Der sicherheitsorientierte Mediator)",
         "lead_text": "Vertrauen, Orientierung und Verlässlichkeit stehen im Vordergrund. Leistung und Harmonie dienen dazu, Sicherheit zu gewinnen und einen anerkannten Platz in der Gemeinschaft einzunehmen.",
@@ -1669,7 +1669,7 @@
         "shadow": "Die Orientierung an Erwartungen kann überhandnehmen. Man möchte alles richtig machen und möglichst keine Angriffsfläche bieten. Dadurch können Selbstzweifel, übermäßige Vorsicht und eine starke Abhängigkeit von Bestätigung entstehen."
       },
       "693": {
-        "name": "Der friedensorientierte Leistungsträger",
+        "name": "Der ausgeglichene Leistungsträger",
         "tag": "",
         "lead": "6 zuerst (Der sicherheitsorientierte Mediator)",
         "lead_text": "Vertrauen, Orientierung und Verlässlichkeit stehen im Vordergrund. Leistung und Harmonie dienen dazu, Sicherheit zu gewinnen und einen anerkannten Platz in der Gemeinschaft einzunehmen.",
@@ -1682,7 +1682,7 @@
         "shadow": "Die eigene Position kann zu wenig vertreten werden. Man passt sich möglicherweise an, um Zugehörigkeit nicht zu gefährden, und versucht zugleich, durch Leistung die eigene Bedeutung zu sichern."
       },
       "936": {
-        "name": "Der angepasste Gemeinschaftsmensch",
+        "name": "Der versöhnliche Gemeinschaftsmensch",
         "tag": "",
         "lead": "9 zuerst (Der harmoniesuchende Mediator)",
         "lead_text": "Zugehörigkeit, Ausgleich und ein friedliches Miteinander stehen im Vordergrund. Erfolg und Sicherheitsorientierung unterstützen den Wunsch nach Stabilität und sozialer Anerkennung.",
@@ -1695,7 +1695,7 @@
         "shadow": "Die eigene Meinung und persönliche Bedürfnisse können hinter den Erwartungen der Gemeinschaft zurücktreten. Manchmal wird die eigene Identität zu stark darüber definiert, gebraucht und akzeptiert zu werden."
       },
       "963": {
-        "name": "Der verlässliche Friedensstifter",
+        "name": "Der verlässliche Vermittler",
         "tag": "",
         "lead": "9 zuerst (Der harmoniesuchende Mediator)",
         "lead_text": "Zugehörigkeit, Ausgleich und ein friedliches Miteinander stehen im Vordergrund. Erfolg und Sicherheitsorientierung unterstützen den Wunsch nach Stabilität und sozialer Anerkennung.",
@@ -1772,7 +1772,7 @@
         "shadow": "Der Drang nach Freiheit und Selbstbestimmung kann dazu führen, dass langfristige Verpflichtungen oder notwendige Routinen als Einschränkung empfunden werden. Der Wunsch, sich durchzusetzen, kann außerdem den Blick auf die Bedürfnisse anderer verengen."
       },
       "837": {
-        "name": "Der durchsetzungsstarke Leistungsträger",
+        "name": "Der durchsetzungsstarke Macher",
         "tag": "",
         "lead": "8 zuerst (Der durchsetzungsstarke Shaker)",
         "lead_text": "Selbstbestimmung, Einfluss und Handlungsfähigkeit stehen im Vordergrund. Leistung und Innovation ergänzen den Willen, die eigene Umgebung aktiv zu gestalten.",
@@ -1875,7 +1875,7 @@
         "shadow": "Die eigene Identität kann hinter den Erwartungen anderer verschwinden. Konflikte und unangenehme Entscheidungen werden möglicherweise hinausgeschoben, um die Harmonie zu erhalten."
       },
       "973": {
-        "name": "Der gelassene Optimist",
+        "name": "Der gelassene Zuversichtliche",
         "tag": "",
         "lead": "9 zuerst (Der verbindende Botschafter)",
         "lead_text": "Harmonie, Zugehörigkeit und ein friedliches Miteinander stehen im Vordergrund. Erfolg und Optimismus ergänzen diese Grundausrichtung.",
@@ -2028,7 +2028,7 @@
         "shadow": "Abschirmung, Konfliktvermeidung und die Tendenz, sich emotional zu distanzieren, wenn die eigene Ruhe oder Unabhängigkeit gefährdet erscheint."
       },
       "945": {
-        "name": "Der stille Poet",
+        "name": "Der besonnene Poet",
         "tag": "gelassen, feinfühlig, authentisch und kontemplativ",
         "lead": "Bauchführend (9 zuerst)",
         "lead_text": "Die bauchführenden Varianten möchten vor allem innere Ruhe und Verbindung bewahren. Die 4 bringt persönliche Tiefe ein, während die 5 hilft, durch Abstand und Verständnis die eigene Ruhe zu erhalten.",
