@@ -287,8 +287,8 @@ class MainActivity : AppCompatActivity() {
             c.addView(kopf, lp(6))
             c.addView(bigButton("💡", "Warum Dreidimensional?", "Eine kurze Einleitung") { push { showTritypeHome() }; showTritypeIntro() }, lp(16))
             c.addView(bigButton("🔍", "Suchen", "Zahl, Name oder Stichwort") { push { showTritypeHome() }; showTritypeSearch() }, lp(10))
+            c.addView(bigButton("🔢", "Hauptfixierungen", "alle 1er, 2er, 3er … der Reihe nach") { push { showTritypeHome() }; showTritypeByFirst() }, lp(10))
             c.addView(bigButton("📚", "27 Konstellationen", "der Überblick") { push { showTritypeHome() }; showTritypeGroups() }, lp(10))
-            c.addView(bigButton("🔢", "Nach Hauptfixierung", "alle 1er, 2er, 3er … der Reihe nach") { push { showTritypeHome() }; showTritypeByFirst() }, lp(10))
             c.addView(bigButton("🎯", "Direkteinstieg", "wenn du deine Variante kennst") { push { showTritypeHome() }; showTritypeLookup() }, lp(10))
             c.addView(bigButton("🧩", "162 Varianten", "alle Namen und Texte zum Lesen") { push { showTritypeHome() }; showTritypeVariants() }, lp(10))
             c.addView(bigButton("🧭", "Der 5-Minuten-Test", "findet deine Konstellation und Variante") { push { showTritypeHome() }; triSel.clear(); showTritypeTest(0) }, lp(10))
@@ -300,7 +300,7 @@ class MainActivity : AppCompatActivity() {
         screen("Alle Konstellationen", { showTritypeHome() }, { c ->
             c.addView(text("Tippe eine Konstellation an. Du siehst ihren Überblick und ihre sechs Varianten.", 13f, DIM), lp(4))
             for ((key, name, _) in Tritype.all(this)) {
-                c.addView(bigButton(key, name, "sechs Varianten") {
+                c.addView(bigButton(key, name, Tritype.orders(key.map { it - '0' }).sorted().joinToString(" · ")) {
                     push { showTritypeGroups() }; showTritypeGroup(key.map { it - '0' })
                 }, lp(8))
             }
@@ -372,7 +372,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun showTritypeByFirst() {
         back.clear(); push { showTritypeHome() }
-        screen("Nach Hauptfixierung", { showTritypeHome() }, { c ->
+        screen("Hauptfixierungen", { showTritypeHome() }, { c ->
             c.addView(text("Geordnet nach der ersten Zahl, also dem Typ, der zuerst reagiert. Herz in Rot, Kopf in Grün, Bauch in Orange. Tippe eine Variante an.", 13f, DIM), lp(4))
             val all = Tritype.all(this).flatMap { (key, _, _) -> Tritype.orders(key.map { it - '0' }) }.sorted()
             for (t in 1..9) {
