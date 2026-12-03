@@ -653,7 +653,7 @@
         "shadow": "\n• Kann zu Selbstkritik und überhöhten Ansprüchen neigen\n• Hinterfragt eigene Entscheidungen möglicherweise übermäßig\n• Kann sich durch Unsicherheit und Zweifel ausbremsen\n• Wirkt mitunter streng oder kritisch, obwohl die Absicht konstruktiv ist"
       },
       "164": {
-        "name": "Der sicherheitsbewusste Idealist",
+        "name": "Der sicherheitsbewusste Wertebewahrer",
         "tag": "",
         "lead": "Integrität zuerst (1 als Ausgangspunkt)",
         "lead_text": "Der Wunsch, richtig und verantwortungsvoll zu handeln, bildet den Ausgangspunkt. Individualität und Sicherheitsorientierung ergänzen den ethischen Anspruch.",
@@ -756,7 +756,7 @@
         "shadow": "\n• Kann sich zu viele Projekte und Ziele gleichzeitig vornehmen\n• Neigt dazu, Schwierigkeiten durch neue Möglichkeiten zu umgehen\n• Kann ungeduldig werden, wenn Veränderungen zu langsam erfolgen\n• Schwankt möglicherweise zwischen Tatendrang und emotionaler Unzufriedenheit"
       },
       "417": {
-        "name": "Der kreative Idealist",
+        "name": "Der kreative Sinnsucher",
         "tag": "",
         "lead": "Individualität zuerst (4 als Ausgangspunkt)",
         "lead_text": "Das persönliche Erleben und der Wunsch nach authentischem Ausdruck bilden den Ausgangspunkt. Ideale und Möglichkeiten geben der eigenen Individualität eine Richtung.",
@@ -1052,7 +1052,7 @@
         "shadow": "\n• Kann zu dominant oder kontrollierend auftreten\n• Neigt dazu, andere nach den eigenen Vorstellungen zu führen\n• Kann Schwäche oder Unsicherheit nur schwer akzeptieren\n• Erwartet möglicherweise zu viel Loyalität und Dankbarkeit"
       },
       "826": {
-        "name": "Der verantwortungsstarke Beschützer",
+        "name": "Der verantwortungsstarke Verteidiger",
         "tag": "",
         "lead": "8 als Ausgangspunkt (der kraftvolle Beschützer)",
         "lead_text": "Der Mensch möchte unabhängig sein, Einfluss nehmen und seine Stärke selbstbestimmt einsetzen.",
@@ -1232,7 +1232,7 @@
         "shadow": "\n• Kann zu dominant oder ungeduldig auftreten\n• Neigt dazu, Widerstand als Einschränkung der eigenen Freiheit zu betrachten\n• Kann persönliche Nähe hinter Selbstständigkeit zurückstellen\n• Übergeht möglicherweise die Bedürfnisse anderer, wenn die eigene Vision im Vordergrund steht"
       },
       "827": {
-        "name": "Der charismatische Beschützer",
+        "name": "Der charismatische Fürsprecher",
         "tag": "",
         "lead": "8 als Ausgangspunkt (der kraftvolle Beschützer)",
         "lead_text": "Der Mensch möchte unabhängig sein, Einfluss nehmen und seine Stärke selbstbestimmt einsetzen.",
@@ -1335,7 +1335,7 @@
         "shadow": "\n• Vermeidet klare Positionen und notwendige Konfrontationen\n• Stellt eigene Wünsche zurück, um den Frieden zu bewahren\n• Kann sich zu stark an andere anpassen\n• Erkennt mitunter zu spät, dass hinter der Harmonie ungelöste Probleme bestehen"
       },
       "972": {
-        "name": "Der gelassene Idealist",
+        "name": "Der gelassene Humanist",
         "tag": "",
         "lead": "9 als Ausgangspunkt (der harmonische Peacemaker)",
         "lead_text": "Der Mensch möchte Frieden, Stabilität und ein unkompliziertes Miteinander.",
@@ -1566,7 +1566,7 @@
         "shadow": "Die starke Selbstbehauptung kann dazu führen, dass Vertrauen erst spät entsteht. Andere werden möglicherweise zu schnell auf ihre Aufrichtigkeit geprüft. Die eigene Direktheit kann als Härte oder Konfrontationsbereitschaft wahrgenommen werden."
       },
       "638": {
-        "name": "Der loyalitätsorientierte Beschützer",
+        "name": "Der loyale Fürsprecher",
         "tag": "",
         "lead": "6 zuerst (Der loyalitätsorientierte Wahrheitskämpfer)",
         "lead_text": "Vertrauen, Sicherheit und Aufrichtigkeit stehen im Vordergrund. Leistung und Durchsetzungskraft dienen dazu, Verlässlichkeit herzustellen und die eigenen Werte zu verteidigen.",
@@ -1656,7 +1656,7 @@
         "shadow": "Die starke Orientierung an Harmonie und Sicherheit kann dazu führen, dass eigene Wünsche und Zweifel nicht offen ausgesprochen werden. Entscheidungen werden möglicherweise hinausgeschoben, wenn sie das soziale Gleichgewicht gefährden könnten."
       },
       "639": {
-        "name": "Der verantwortungsbewusste Idealist",
+        "name": "Der verantwortungsbewusste Werteverfechter",
         "tag": "",
         "lead": "6 zuerst (Der sicherheitsorientierte Mediator)",
         "lead_text": "Vertrauen, Orientierung und Verlässlichkeit stehen im Vordergrund. Leistung und Harmonie dienen dazu, Sicherheit zu gewinnen und einen anerkannten Platz in der Gemeinschaft einzunehmen.",
@@ -2168,7 +2168,7 @@
         "shadow": "Rückzug, Unentschlossenheit und das Aufschieben eigener Entscheidungen. Zweifel können entstehen, wenn die Person versucht, gleichzeitig sich selbst treu zu bleiben und jede Störung der Harmonie zu vermeiden."
       },
       "649": {
-        "name": "Der vorsichtige Idealist",
+        "name": "Der vorsichtige Sinnsucher",
         "tag": "wachsam, tiefgründig, emotional und orientierungsbedürftig",
         "lead": "Kopfführend (6 zuerst)",
         "lead_text": "Die kopfführenden Varianten möchten vor allem Gewissheit und Orientierung gewinnen. Die 4 verleiht der Suche Individualität und emotionale Tiefe. Die 9 hilft, Unsicherheit durch Ruhe und Ausgleich zu bewältigen.",
@@ -2355,7 +2355,7 @@
         "shadow": "Selbstvergessenheit, stille Sehnsucht und das Zurückstellen eigener Wünsche zugunsten des Friedens."
       },
       "974": {
-        "name": "Der entspannte Idealist",
+        "name": "Der entspannte Träumer",
         "tag": "gelassen, optimistisch, kreativ",
         "lead": "Bauchführend (9 zuerst): Frieden, Gelassenheit, Verbindung",
         "second": "Friedenssehnsucht wird optimistisch und beweglich",
