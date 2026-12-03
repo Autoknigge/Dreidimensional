@@ -281,22 +281,25 @@ class MainActivity : AppCompatActivity() {
         })
     }
 
-    /** Variantenkachel in Zentrumsfarbe (Herz rot, Kopf grün, Bauch orange) mit drei Tönen. */
+    /** Variantenkachel in Zentrumsfarbe (Herz rot, Kopf grün, Bauch orange) in sechs Tönen. */
     private fun variantTile(order: String, name: String, ci: Int, shade: Int, onClick: () -> Unit): View = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
         val res = when (ci) {
-            0 -> intArrayOf(R.drawable.bg_var_herz_0, R.drawable.bg_var_herz_1, R.drawable.bg_var_herz_2)
-            1 -> intArrayOf(R.drawable.bg_var_kopf_0, R.drawable.bg_var_kopf_1, R.drawable.bg_var_kopf_2)
-            else -> intArrayOf(R.drawable.bg_var_bauch_0, R.drawable.bg_var_bauch_1, R.drawable.bg_var_bauch_2)
+            0 -> intArrayOf(R.drawable.bg_var_herz_0, R.drawable.bg_var_herz_1, R.drawable.bg_var_herz_2, R.drawable.bg_var_herz_3, R.drawable.bg_var_herz_4, R.drawable.bg_var_herz_5)
+            1 -> intArrayOf(R.drawable.bg_var_kopf_0, R.drawable.bg_var_kopf_1, R.drawable.bg_var_kopf_2, R.drawable.bg_var_kopf_3, R.drawable.bg_var_kopf_4, R.drawable.bg_var_kopf_5)
+            else -> intArrayOf(R.drawable.bg_var_bauch_0, R.drawable.bg_var_bauch_1, R.drawable.bg_var_bauch_2, R.drawable.bg_var_bauch_3, R.drawable.bg_var_bauch_4, R.drawable.bg_var_bauch_5)
         }
-        setBackgroundResource(res[shade % 3])
+        val s = shade.coerceIn(0, 5)
+        setBackgroundResource(res[s])
         minimumHeight = dp(58)
         setPadding(dp(16), dp(5), dp(18), dp(11))
         isClickable = true
         setOnClickListener { onClick() }
-        val head = if (ci == 2) 0xFF2B1204.toInt() else 0xFFFFE9A0.toInt()
-        val num = if (ci == 2) 0xFF3D1B07.toInt() else 0xFFFFDC94.toInt()
+        // Helle Töne bekommen dunkle Schrift, dunkle Töne helle Schrift.
+        val dark = when (ci) { 0 -> false; 1 -> s >= 3; else -> s >= 3 }
+        val head = if (dark) 0xFF1E1206.toInt() else 0xFFFFF0C2.toInt()
+        val num = if (dark) 0xFF33200A.toInt() else 0xFFFFE08A.toInt()
         addView(text(order.toList().joinToString("-"), 15f, num, true), LinearLayout.LayoutParams(dp(62), WRAP))
         addView(text(name, 16f, head, true), LinearLayout.LayoutParams(0, WRAP, 1f))
         addView(text("›", 24f, head, true))
@@ -310,10 +313,9 @@ class MainActivity : AppCompatActivity() {
             for (t in 1..9) {
                 val ci = Tritype.centerIndex(t)
                 c.addView(typeTile(t, ci), lp(20))
-                for (o in all.filter { it[0] - '0' == t }) {
+                for ((idx, o) in all.filter { it[0] - '0' == t }.withIndex()) {
                     val d = o.map { it - '0' }
-                    val second = d[1]
-                    val shade = Tritype.CENTERS[Tritype.centerIndex(second)].types.indexOf(second)
+                    val shade = idx / 3
                     val name = Tritype.variant(this, d)?.name ?: o
                     c.addView(variantTile(o, name, ci, shade) { push { showTritypeByFirst() }; showTritypeResult(d) }, lp(8))
                 }

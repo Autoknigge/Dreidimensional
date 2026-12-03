@@ -18,7 +18,7 @@
             </item>
             <item android:bottom="9dp" android:left="3dp" android:right="6dp" android:top="3dp">
                 <shape android:shape="rectangle">
-                    <gradient android:angle="270" android:startColor="#F7A08E" android:centerColor="#C9472B" android:endColor="#6E2214" />
+                    <gradient android:angle="270" android:startColor="#B05F56" android:centerColor="#8E1B0E" android:endColor="#470E07" />
                     <corners android:radius="15dp" />
                 </shape>
             </item>
