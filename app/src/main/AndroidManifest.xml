@@ -2,7 +2,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Die App läuft komplett offline, ohne Werbung und ohne Internetberechtigung. -->
+    <!-- Nur für die Werbung (Google AdMob). Die App selbst läuft ohne Internet. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
 
     <application
         android:allowBackup="false"
@@ -11,6 +14,10 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.DreiTypenMatrix"
         tools:targetApi="36">
+
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="${admobAppId}" />
 
         <activity
             android:name=".MainActivity"

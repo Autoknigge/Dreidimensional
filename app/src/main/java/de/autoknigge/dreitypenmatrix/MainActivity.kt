@@ -13,6 +13,7 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.WindowCompat
 
@@ -33,6 +34,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private lateinit var prefs: android.content.SharedPreferences
+    private lateinit var adManager: AdManager
     private lateinit var host: FrameLayout
     private val back = ArrayList<() -> Unit>()
 
@@ -50,14 +52,24 @@ class MainActivity : AppCompatActivity() {
         Ui.insets(root)
         host = FrameLayout(this)
         root.addView(host, LinearLayout.LayoutParams(MATCH, 0, 1f))
+        val adSettings = link("Werbe-Einstellungen", null)
         val footer = LinearLayout(this).apply { gravity = Gravity.CENTER; setPadding(dp(4), 0, dp(4), 0) }
         footer.addView(link("Datenschutz", URL_PRIVACY))
         footer.addView(text("·", 12f, GOLD))
         footer.addView(link("Impressum", URL_IMPRINT))
         footer.addView(text("·", 12f, GOLD))
+        footer.addView(adSettings)
+        footer.addView(text("·", 12f, GOLD))
         footer.addView(link("Weitere Apps", URL_APPS))
         root.addView(footer, LinearLayout.LayoutParams(MATCH, WRAP))
+        val adBox = FrameLayout(this).apply {
+            setBackgroundResource(R.drawable.bg_ad)
+            minimumHeight = dp(60)
+        }
+        root.addView(adBox, LinearLayout.LayoutParams(MATCH, WRAP))
         setContentView(root)
+        adManager = AdManager(this, adBox, adSettings, true, false) // Banner und Start-Anzeige
+        showIntro { adManager.start() }
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
@@ -137,6 +149,38 @@ class MainActivity : AppCompatActivity() {
         setPadding(dp(8), dp(10), dp(8), dp(10)); gravity = Gravity.CENTER; isClickable = true
         background = if (on) card(Color.parseColor("#3C3A1F"), GOLD) else card()
         setOnClickListener { click() }
+    }
+
+    private fun showIntro(then: () -> Unit) {
+        if (prefs.getBoolean("intro_seen", false)) { then(); return }
+        AlertDialog.Builder(this)
+            .setTitle("Kostenlos dank Werbung")
+            .setMessage(
+                "Diese App ist kostenlos und finanziert sich durch Werbung: ein Banner am unteren Rand und beim Start eine Anzeige.\n\n" +
+                    "Im nächsten Schritt kannst du der Nutzung deiner Daten für Werbezwecke zustimmen und damit die kostenlose App unterstützen. " +
+                    "Deine Auswahl kannst du jederzeit unter „Werbe-Einstellungen“ ändern."
+            )
+            .setCancelable(false)
+            .setPositiveButton("Weiter") { _, _ ->
+                prefs.edit().putBoolean("intro_seen", true).apply()
+                then()
+            }
+            .show()
+    }
+
+    override fun onPause() {
+        if (::adManager.isInitialized) adManager.pause()
+        super.onPause()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (::adManager.isInitialized) adManager.resume()
+    }
+
+    override fun onDestroy() {
+        if (::adManager.isInitialized) adManager.destroy()
+        super.onDestroy()
     }
 
     private fun showHome() = showTritypeHome()

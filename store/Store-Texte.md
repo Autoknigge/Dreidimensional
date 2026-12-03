@@ -6,7 +6,7 @@
 
 **Datenschutzerklärung (URL):** https://autoknigge.de/dreidimensional/datenschutz.html
 
-**Kategorie:** Bücher & Nachschlagewerke (oder Lifestyle) · **Preis:** kostenlos · **Werbung:** keine
+**Kategorie:** Bücher & Nachschlagewerke (oder Lifestyle) · **Preis:** kostenlos · **Werbung:** ja (AdMob: Banner, Start-Anzeige)
 
 ## Langbeschreibung
 
@@ -19,7 +19,7 @@ Das bietet die App:
 • 162 Varianten: für jede Reihenfolge ein eigener Name, Kurzprofil, Stärken, Schattenseiten und innere Ausrichtung
 • Konstellations-Test: in etwa 5 Minuten zu deinen drei Zahlen
 • Nachschlagen: tippe eine Konstellation an und wechsle zwischen den sechs Reihenfolgen
-• Komplett offline, ohne Konto, ohne Werbung, ohne Berechtigungen
+• Texte komplett offline lesbar, ohne Konto; kostenlos mit Werbung (Banner und Start-Anzeige)
 
 Das Enneagramm ist ein Modell zur Selbstreflexion und Orientierung. Das Ergebnis ist eine Einladung zum Prüfen, kein Etikett und keine Diagnose. Die App ersetzt keine ärztliche, psychologische oder therapeutische Beratung.
 
@@ -27,7 +27,7 @@ Eine Idee von autoknigge.de
 
 ## Was ist neu (max. 500 Zeichen)
 
-Erste Version: 27 Konstellationen und 162 Varianten der Enneagramm-Matrix zum Nachschlagen, dazu ein kurzer Konstellations-Test. Offline, ohne Werbung.
+Erste Version: 27 Konstellationen und 162 Varianten der Enneagramm-Matrix zum Nachschlagen, dazu ein kurzer Konstellations-Test. Kostenlos mit Werbung.
 
 ## Grafiken
 - App-Symbol 512 × 512: store/icon-512.png
@@ -35,6 +35,6 @@ Erste Version: 27 Konstellationen und 162 Varianten der Enneagramm-Matrix zum Na
 - Screenshots: bitte vom Handy aufnehmen (mindestens 2, Hochformat)
 
 ## Hinweise zu den Play-Angaben
-- Datenschutz/Data Safety: App erhebt und teilt keine Daten.
-- Zielgruppe: Erwachsene (nicht an Kinder gerichtet). Werbung: nein.
+- Datenschutz/Data Safety: Werbe-ID und Geräte-/Nutzungsdaten für Werbung (AdMob), keine eigenen Daten.
+- Zielgruppe: Erwachsene (nicht an Kinder gerichtet). Werbung: ja (Banner, Start-Anzeige, AdMob).
 - Inhaltsfreigabe: Fragebogen ohne besondere Inhalte.
