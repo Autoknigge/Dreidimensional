@@ -94,12 +94,13 @@ class MainActivity : AppCompatActivity() {
     private fun bigButton(icon: String, title: String, sub: String, onClick: () -> Unit): View = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
-        background = card()
-        setPadding(dp(14), dp(12), dp(14), dp(12))
+        setBackgroundResource(R.drawable.bg_kachel)
+        minimumHeight = dp(64)
+        setPadding(dp(16), dp(6), dp(20), dp(11))
         isClickable = true
         setOnClickListener { onClick() }
-        addView(text(icon, 26f, INK), LinearLayout.LayoutParams(dp(46), WRAP))
-        val col = LinearLayout(this@MainActivity).apply { orientation = LinearLayout.VERTICAL }
+        addView(text(icon, 26f, INK).apply { gravity = Gravity.CENTER }, LinearLayout.LayoutParams(dp(48), WRAP))
+        val col = LinearLayout(this@MainActivity).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(10), 0, 0, 0) }
         col.addView(text(title, 17f, INK, true))
         if (sub.isNotEmpty()) col.addView(text(sub, 13f, DIM))
         addView(col, LinearLayout.LayoutParams(0, WRAP, 1f))
