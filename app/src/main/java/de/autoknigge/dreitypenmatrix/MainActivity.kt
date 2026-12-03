@@ -281,25 +281,35 @@ class MainActivity : AppCompatActivity() {
         })
     }
 
-    /** Variantenkachel in Zentrumsfarbe (Herz rot, Kopf grün, Bauch orange) in sechs Tönen. */
+    private val VAR_COLORS = arrayOf(
+        intArrayOf(0xFFC2432A, 0xFFC84A2E, 0xFFCE5133, 0xFFD35731, 0xFFD45A38, 0xFFD55E3F, 0xFFD86346, 0xFFD9694C, 0xFFDA6E53, 0xFFDC745A, 0xFFDD7A60, 0xFFDE8067, 0xFFE0856E, 0xFFE28B76, 0xFFE4917E, 0xFFE69886, 0xFFE89F8F, 0xFFEAAC9C),
+        intArrayOf(0xFF437939, 0xFF467F3C, 0xFF49843E, 0xFF4C8A41, 0xFF4F8F44, 0xFF539546, 0xFF569A49, 0xFF59A04C, 0xFF5CA64E, 0xFF5FAB51, 0xFF63AE56, 0xFF69B15B, 0xFF6EB461, 0xFF73B666, 0xFF78B96C, 0xFF7DBC71, 0xFF82BE77, 0xFF87C17C),
+        intArrayOf(0xFFFF6106, 0xFFFF670E, 0xFFFF6C16, 0xFFFF711E, 0xFFFF7626, 0xFFFF7B2E, 0xFFFF8037, 0xFFFF853F, 0xFFFF8B47, 0xFFFF904F, 0xFFFF9557, 0xFFFF9A5F, 0xFFFF9F68, 0xFFFFA470, 0xFFFFAA78, 0xFFFFAF80, 0xFFFFB488, 0xFFFFB990)
+    )
+
+    private fun lum(c: Int): Double {
+        fun ch(v: Int): Double { val x = v / 255.0; return if (x <= 0.03928) x / 12.92 else Math.pow((x + 0.055) / 1.055, 2.4) }
+        return 0.2126 * ch((c shr 16) and 255) + 0.7152 * ch((c shr 8) and 255) + 0.0722 * ch(c and 255)
+    }
+
+    /** Variantenkachel in Zentrumsfarbe (Herz rot, Kopf grün, Bauch orange), 18 Abstufungen von dunkel nach hell. */
     private fun variantTile(order: String, name: String, ci: Int, shade: Int, onClick: () -> Unit): View = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
-        val res = when (ci) {
-            0 -> intArrayOf(R.drawable.bg_var_herz_0, R.drawable.bg_var_herz_1, R.drawable.bg_var_herz_2, R.drawable.bg_var_herz_3, R.drawable.bg_var_herz_4, R.drawable.bg_var_herz_5)
-            1 -> intArrayOf(R.drawable.bg_var_kopf_0, R.drawable.bg_var_kopf_1, R.drawable.bg_var_kopf_2, R.drawable.bg_var_kopf_3, R.drawable.bg_var_kopf_4, R.drawable.bg_var_kopf_5)
-            else -> intArrayOf(R.drawable.bg_var_bauch_0, R.drawable.bg_var_bauch_1, R.drawable.bg_var_bauch_2, R.drawable.bg_var_bauch_3, R.drawable.bg_var_bauch_4, R.drawable.bg_var_bauch_5)
-        }
-        val s = shade.coerceIn(0, 5)
-        setBackgroundResource(res[s])
+        val s = shade.coerceIn(0, 17)
+        val z = when (ci) { 0 -> "herz"; 1 -> "kopf"; else -> "bauch" }
+        setBackgroundResource(resources.getIdentifier("bg_var_${z}_$s", "drawable", packageName))
         minimumHeight = dp(58)
         setPadding(dp(16), dp(5), dp(18), dp(11))
         isClickable = true
         setOnClickListener { onClick() }
-        // Helle Töne bekommen dunkle Schrift, dunkle Töne helle Schrift.
-        val dark = when (ci) { 0 -> false; 1 -> s >= 3; else -> s >= 3 }
-        val head = if (dark) 0xFF1E1206.toInt() else 0xFFFFF0C2.toInt()
-        val num = if (dark) 0xFF33200A.toInt() else 0xFFFFE08A.toInt()
+        // Schriftfarbe mit dem besseren Kontrast (hell oder dunkel) zur Kachelfarbe.
+        val bg = lum(VAR_COLORS[ci][s]) + 0.05
+        val darkText = 0xFF1E1206.toInt(); val lightText = 0xFFFFF8E1.toInt()
+        val cDark = bg / (lum(darkText) + 0.05); val cLight = (lum(lightText) + 0.05) / (lum(VAR_COLORS[ci][s]) + 0.05)
+        val dark = cDark >= cLight
+        val head = if (dark) darkText else lightText
+        val num = if (dark) 0xFF33200A.toInt() else 0xFFFFE9A0.toInt()
         addView(text(order.toList().joinToString("-"), 15f, num, true), LinearLayout.LayoutParams(dp(62), WRAP))
         addView(text(name, 16f, head, true), LinearLayout.LayoutParams(0, WRAP, 1f))
         addView(text("›", 24f, head, true))
@@ -315,7 +325,7 @@ class MainActivity : AppCompatActivity() {
                 c.addView(typeTile(t, ci), lp(20))
                 for ((idx, o) in all.filter { it[0] - '0' == t }.withIndex()) {
                     val d = o.map { it - '0' }
-                    val shade = idx / 3
+                    val shade = idx
                     val name = Tritype.variant(this, d)?.name ?: o
                     c.addView(variantTile(o, name, ci, shade) { push { showTritypeByFirst() }; showTritypeResult(d) }, lp(8))
                 }
