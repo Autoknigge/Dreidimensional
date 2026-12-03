@@ -229,9 +229,29 @@ class MainActivity : AppCompatActivity() {
 
     // ------------------------------------------------------------------ Tritype
 
-    private fun triChip(label: String, on: Boolean, click: () -> Unit): TextView = text(label, 14f, INK).apply {
+    // Farben der Typ-Kreise aus dem Buch (Seite 58): hell / dunkel
+    private val TYPE_COL = mapOf(
+        1 to ("#F59C3C" to "#E0761E"), 2 to ("#FCE772" to "#F0B91F"), 3 to ("#B8BF26" to "#5E7A12"),
+        4 to ("#5ED0C2" to "#2E8A80"), 5 to ("#3D88D2" to "#1E4F8C"), 6 to ("#295788" to "#0B1B33"),
+        7 to ("#AB2D57" to "#6E1A3A"), 8 to ("#E6809C" to "#C85A7E"), 9 to ("#D64C2F" to "#A82019")
+    )
+
+    private fun triChip(label: String, on: Boolean, type: Int = 0, click: () -> Unit): TextView = text(label, 14f, INK).apply {
         setPadding(dp(8), dp(10), dp(8), dp(10)); gravity = Gravity.CENTER; isClickable = true
-        background = if (on) card(Color.parseColor("#3C3A1F"), GOLD) else card()
+        val col = TYPE_COL[type]
+        if (col == null) {
+            background = if (on) card(Color.parseColor("#3C3A1F"), GOLD) else card()
+        } else {
+            val hi = Color.parseColor(col.first); val lo = Color.parseColor(col.second)
+            background = GradientDrawable(GradientDrawable.Orientation.TL_BR, intArrayOf(hi, lo)).apply {
+                cornerRadius = dp(14).toFloat()
+                if (on) setStroke(dp(3), Color.WHITE) else setStroke(dp(1), lo)
+            }
+            alpha = if (on) 1f else 0.85f
+            val mid = Color.rgb((Color.red(hi) + Color.red(lo)) / 2, (Color.green(hi) + Color.green(lo)) / 2, (Color.blue(hi) + Color.blue(lo)) / 2)
+            setTextColor(if (lum(mid) > 0.3) Color.parseColor("#111111") else Color.WHITE)
+            setTypeface(typeface, if (on) android.graphics.Typeface.BOLD else android.graphics.Typeface.NORMAL)
+        }
         setOnClickListener { click() }
     }
 
@@ -535,7 +555,7 @@ class MainActivity : AppCompatActivity() {
                     box.addView(text("${center.name} · ${center.sub}", 13f, GOLD, true), lp(14))
                     val line = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
                     for ((k, t) in center.types.withIndex()) {
-                        line.addView(triChip("$t\n${Tritype.NAMES[t]}", pick[ci] == t) {
+                        line.addView(triChip("$t\n${Tritype.NAMES[t]}", pick[ci] == t, t) {
                             pick[ci] = t; order = ArrayList(order.filter { o -> Tritype.centerIndex(o) != ci }); render()
                         }, LinearLayout.LayoutParams(0, WRAP, 1f).apply { if (k > 0) leftMargin = dp(6) })
                     }
@@ -546,7 +566,7 @@ class MainActivity : AppCompatActivity() {
                     val line = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
                     for ((k, t) in pick.withIndex()) {
                         val pos = order.indexOf(t)
-                        line.addView(triChip(if (pos >= 0) "${pos + 1}.  $t" else "$t", pos >= 0) {
+                        line.addView(triChip(if (pos >= 0) "${pos + 1}.  $t" else "$t", pos >= 0, t) {
                             if (pos >= 0) order.remove(t) else order.add(t)
                             render()
                         }, LinearLayout.LayoutParams(0, WRAP, 1f).apply { if (k > 0) leftMargin = dp(6) })
