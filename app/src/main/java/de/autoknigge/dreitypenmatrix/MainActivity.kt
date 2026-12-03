@@ -253,16 +253,30 @@ class MainActivity : AppCompatActivity() {
         })
     }
 
+    /** Zart eingefärbte Textkachel (durchscheinende Pastellfläche mit feinem Rand). */
+    private fun tintTile(t: String, color: Int): View = TextView(this).apply {
+        text = t; textSize = 15f; setTextColor(INK); setLineSpacing(0f, 1.1f)
+        setPadding(dp(16), dp(12), dp(16), dp(14))
+        background = GradientDrawable().apply {
+            setColor((color and 0x00FFFFFF) or 0x30000000)
+            setStroke(dp(1), (color and 0x00FFFFFF) or 0x80000000.toInt())
+            cornerRadius = dp(16).toFloat()
+        }
+    }
+
     private fun showTritypeIntro() {
         back.clear(); push { showTritypeHome() }
+        val tints = intArrayOf(0xFFF28B82.toInt(), 0xFF81C995.toInt(), 0xFFFDD663.toInt(), 0xFF8AB4F8.toInt(), 0xFFC58AF9.toInt(), 0xFF78D9EC.toInt())
         screen("Warum Dreidimensional?", { showTritypeHome() }, { c ->
             c.addView(text("Warum drei Dimensionen manchmal mehr erzählen als eine", 19f, GOLD, true), lp(6))
-            c.addView(text("Das Enneagramm eröffnet einen faszinierenden Zugang zur menschlichen Persönlichkeit. Es hilft uns, grundlegende Motivationen, innere Konflikte und wiederkehrende Verhaltensmuster zu verstehen. Doch ein Mensch lässt sich selten vollständig durch einen einzigen Typ beschreiben – auch dann nicht, wenn Flügel und Instinktvariante berücksichtigt werden.", 15f, INK), lp(12))
-            c.addView(text("Die Betrachtung von drei Persönlichkeitsdimensionen eröffnet eine zusätzliche Perspektive: Sie verbindet die drei grundlegenden psychischen Zentren – Denken, Fühlen und Handeln – zu einem umfassenderen Persönlichkeitsbild. Dabei geht es nicht nur darum, welcher Typ ein Mensch ist, sondern auch darum, wie unterschiedliche innere Ausrichtungen zusammenwirken und sich gegenseitig prägen.", 15f, INK), lp(12))
-            c.addView(text("Charakterfixierungen sind ein Konglomerat: Daraus ergeben sich 162 Varianten, in denen jeweils eine Komponente der Herz-, der Kopf- und der Bauchtriade zusammentrifft. Die Reihenfolge zeigt, welches Zentrum zuerst reagiert.", 15f, INK), lp(12))
-            c.addView(text("Während Flügel und Subtypen die Ausprägungen eines Grundtyps näher beschreiben, macht die dreidimensionale Betrachtung sichtbar, welche weiteren Persönlichkeitsmuster neben der dominanten Grundausrichtung wirksam sind. Sie kann dadurch Zusammenhänge erklären, die bei einer eindimensionalen Typisierung zunächst widersprüchlich oder schwer einzuordnen erscheinen.", 15f, INK), lp(12))
-            c.addView(text("Besonders interessant wird dabei die Reihenfolge der drei Typen: Sie eröffnet die Möglichkeit, zwischen der grundlegenden Orientierung, ihrer unmittelbaren Nuancierung und einer ergänzenden Persönlichkeitsfärbung zu unterscheiden.", 15f, INK), lp(12))
-            c.addView(text("Dreidimensional lädt dazu ein, den Menschen nicht auf eine einzelne Typenbeschreibung zu reduzieren, sondern ihn als Zusammenspiel mehrerer innerer Kräfte zu betrachten. Nicht als Ersatz für die klassische Enneagramm-Lehre, sondern als Erweiterung – mit dem Ziel, die Vielschichtigkeit menschlicher Persönlichkeit differenzierter zu verstehen.", 15f, INK), lp(12))
+            c.addView(tintTile("Das Enneagramm eröffnet einen faszinierenden Zugang zur menschlichen Persönlichkeit. Es hilft uns, grundlegende Motivationen, innere Konflikte und wiederkehrende Verhaltensmuster zu verstehen. Doch ein Mensch lässt sich selten vollständig durch einen einzigen Typ beschreiben – auch dann nicht, wenn Flügel und Instinktvariante berücksichtigt werden.", tints[0 % tints.size]), lp(10))
+            c.addView(tintTile("Die Betrachtung von drei Persönlichkeitsdimensionen eröffnet eine zusätzliche Perspektive: Sie verbindet die drei grundlegenden psychischen Zentren – Denken, Fühlen und Handeln – zu einem umfassenderen Persönlichkeitsbild.", tints[1 % tints.size]), lp(10))
+            c.addView(tintTile("Dabei geht es nicht nur darum, welcher Typ ein Mensch ist, sondern auch darum, wie unterschiedliche innere Ausrichtungen zusammenwirken und sich gegenseitig prägen.", tints[2 % tints.size]), lp(10))
+            c.addView(tintTile("Wir betrachten hier die Charakterfixierungen als ein Konglomerat aus jeweils einer Komponente der Herz-, Kopf- und Bauchtriade, woraus sich 162 Varianten ableiten lassen. Die Reihenfolge zeigt, welches Zentrum zuerst reagiert.", tints[3 % tints.size]), lp(10))
+            c.addView(tintTile("Während Flügel und Subtypen die Ausprägungen eines Grundtyps näher beschreiben, macht die dreidimensionale Betrachtung sichtbar, welche weiteren Persönlichkeitsmuster neben der dominanten Grundausrichtung wirksam sind.", tints[4 % tints.size]), lp(10))
+            c.addView(tintTile("Sie kann dadurch Zusammenhänge erklären, die bei einer eindimensionalen Typisierung zunächst widersprüchlich oder schwer einzuordnen erscheinen.", tints[5 % tints.size]), lp(10))
+            c.addView(tintTile("Besonders interessant wird dabei die Reihenfolge der drei Typen: Sie eröffnet die Möglichkeit, zwischen der grundlegenden Orientierung, ihrer unmittelbaren Nuancierung und einer ergänzenden Persönlichkeitsfärbung zu unterscheiden.", tints[6 % tints.size]), lp(10))
+            c.addView(tintTile("Dreidimensional lädt dazu ein, den Menschen nicht auf eine einzelne Typenbeschreibung zu reduzieren, sondern ihn als Zusammenspiel mehrerer innerer Kräfte zu betrachten. Nicht als Ersatz für die klassische Enneagramm-Lehre, sondern als Erweiterung – mit dem Ziel, die Vielschichtigkeit menschlicher Persönlichkeit differenzierter zu verstehen.", tints[7 % tints.size]), lp(10))
         })
     }
 
