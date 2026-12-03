@@ -220,7 +220,8 @@ class MainActivity : AppCompatActivity() {
             c.addView(kopf, lp(6))
             c.addView(text("Enneagramm-Matrix – 27 Konstellationen, 162 Varianten", 13f, DIM).apply { gravity = Gravity.CENTER }, lp(2))
             c.addView(text("Deine Charakterfixierung ist ein Konglomerat aus 162 Varianten, jeweils eine Komponente aus der Herz-, Kopf- und Bauchtriade. Die Reihenfolge zeigt, welches Zentrum zuerst reagiert.", 14f, DIM), lp(10))
-            c.addView(bigButton("🔍", "Suchen", "Zahl, Name oder Stichwort") { push { showTritypeHome() }; showTritypeSearch() }, lp(16))
+            c.addView(bigButton("💡", "Warum Dreidimensional?", "Eine kurze Einleitung") { push { showTritypeHome() }; showTritypeIntro() }, lp(16))
+            c.addView(bigButton("🔍", "Suchen", "Zahl, Name oder Stichwort") { push { showTritypeHome() }; showTritypeSearch() }, lp(10))
             c.addView(bigButton("🔎", "Direkteinstieg", "wenn du deine Variante kennst") { push { showTritypeHome() }; showTritypeLookup() }, lp(10))
             c.addView(bigButton("📚", "27 Konstellationen", "der Überblick") { push { showTritypeHome() }; showTritypeGroups() }, lp(10))
             c.addView(bigButton("🧩", "162 Varianten", "alle Namen und Texte zum Lesen") { push { showTritypeHome() }; showTritypeVariants() }, lp(10))
@@ -238,6 +239,18 @@ class MainActivity : AppCompatActivity() {
                 }, lp(8))
             }
             c.addView(text("Eigene Forschung und Zusammenstellung von Marc Krekler aus einem breiten Informationsfeld. Das Enneagramm ist ein Modell zur Selbstreflexion und Orientierung, keine Diagnose.", 11f, DIM), lp(22))
+        })
+    }
+
+    private fun showTritypeIntro() {
+        back.clear(); push { showTritypeHome() }
+        screen("Warum Dreidimensional?", { showTritypeHome() }, { c ->
+            c.addView(text("Warum drei Dimensionen manchmal mehr erzählen als eine", 19f, GOLD, true), lp(6))
+            c.addView(text("Das Enneagramm eröffnet einen faszinierenden Zugang zur menschlichen Persönlichkeit. Es hilft uns, grundlegende Motivationen, innere Konflikte und wiederkehrende Verhaltensmuster zu verstehen. Doch ein Mensch lässt sich selten vollständig durch einen einzigen Typ beschreiben – auch dann nicht, wenn Flügel und Instinktvariante berücksichtigt werden.", 15f, INK), lp(12))
+            c.addView(text("Die Betrachtung von drei Persönlichkeitsdimensionen eröffnet eine zusätzliche Perspektive: Sie verbindet die drei grundlegenden psychischen Zentren – Denken, Fühlen und Handeln – zu einem umfassenderen Persönlichkeitsbild. Dabei geht es nicht nur darum, welcher Typ ein Mensch ist, sondern auch darum, wie unterschiedliche innere Ausrichtungen zusammenwirken und sich gegenseitig prägen.", 15f, INK), lp(12))
+            c.addView(text("Während Flügel und Subtypen die Ausprägungen eines Grundtyps näher beschreiben, macht die dreidimensionale Betrachtung sichtbar, welche weiteren Persönlichkeitsmuster neben der dominanten Grundausrichtung wirksam sind. Sie kann dadurch Zusammenhänge erklären, die bei einer eindimensionalen Typisierung zunächst widersprüchlich oder schwer einzuordnen erscheinen.", 15f, INK), lp(12))
+            c.addView(text("Besonders interessant wird dabei die Reihenfolge der drei Typen: Sie eröffnet die Möglichkeit, zwischen der grundlegenden Orientierung, ihrer unmittelbaren Nuancierung und einer ergänzenden Persönlichkeitsfärbung zu unterscheiden.", 15f, INK), lp(12))
+            c.addView(text("Dreidimensional lädt dazu ein, den Menschen nicht auf eine einzelne Typenbeschreibung zu reduzieren, sondern ihn als Zusammenspiel mehrerer innerer Kräfte zu betrachten. Nicht als Ersatz für die klassische Enneagramm-Lehre, sondern als Erweiterung – mit dem Ziel, die Vielschichtigkeit menschlicher Persönlichkeit differenzierter zu verstehen.", 15f, INK), lp(12))
         })
     }
 
