@@ -235,6 +235,7 @@ class MainActivity : AppCompatActivity() {
             c.addView(bigButton("🔍", "Suchen", "Zahl, Name oder Stichwort") { push { showTritypeHome() }; showTritypeSearch() }, lp(10))
             c.addView(bigButton("🔎", "Direkteinstieg", "wenn du deine Variante kennst") { push { showTritypeHome() }; showTritypeLookup() }, lp(10))
             c.addView(bigButton("📚", "27 Konstellationen", "der Überblick") { push { showTritypeHome() }; showTritypeGroups() }, lp(10))
+            c.addView(bigButton("🔢", "Nach Hauptfixierung", "alle 1er, 2er, 3er … der Reihe nach") { push { showTritypeHome() }; showTritypeByFirst() }, lp(10))
             c.addView(bigButton("🧩", "162 Varianten", "alle Namen und Texte zum Lesen") { push { showTritypeHome() }; showTritypeVariants() }, lp(10))
             c.addView(bigButton("🧭", "Der 5-Minuten-Test", "findet deine Konstellation und Variante") { push { showTritypeHome() }; triSel.clear(); showTritypeTest(0) }, lp(10))
         })
@@ -277,6 +278,30 @@ class MainActivity : AppCompatActivity() {
             c.addView(tintTile("Sie kann dadurch Zusammenhänge erklären, die bei einer eindimensionalen Typisierung zunächst widersprüchlich oder schwer einzuordnen erscheinen.", tints[5 % tints.size]), lp(10))
             c.addView(tintTile("Besonders interessant wird dabei die Reihenfolge der drei Typen: Sie eröffnet die Möglichkeit, zwischen der grundlegenden Orientierung, ihrer unmittelbaren Nuancierung und einer ergänzenden Persönlichkeitsfärbung zu unterscheiden.", tints[6 % tints.size]), lp(10))
             c.addView(tintTile("Dreidimensional lädt dazu ein, den Menschen nicht auf eine einzelne Typenbeschreibung zu reduzieren, sondern ihn als Zusammenspiel mehrerer innerer Kräfte zu betrachten. Nicht als Ersatz für die klassische Enneagramm-Lehre, sondern als Erweiterung – mit dem Ziel, die Vielschichtigkeit menschlicher Persönlichkeit differenzierter zu verstehen.", tints[7 % tints.size]), lp(10))
+        })
+    }
+
+    private fun showTritypeByFirst() {
+        back.clear(); push { showTritypeHome() }
+        screen("Nach Hauptfixierung", { showTritypeHome() }, { c ->
+            c.addView(text("Geordnet nach der ersten Zahl, also dem Typ, der zuerst reagiert. Tippe eine Variante an.", 13f, DIM), lp(4))
+            val all = Tritype.all(this).flatMap { (key, _, _) -> Tritype.orders(key.map { it - '0' }) }.sorted()
+            for (t in 1..9) {
+                val mine = all.filter { it[0] - '0' == t }
+                c.addView(typeTile(t, Tritype.centerIndex(t)), lp(18))
+                var i = 0
+                while (i < mine.size) {
+                    val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+                    for (k in 0..2) {
+                        if (i + k >= mine.size) break
+                        val o = mine[i + k]
+                        row.addView(triChip(o.toList().joinToString("-"), false) {
+                            push { showTritypeByFirst() }; showTritypeResult(o.map { it - '0' })
+                        }, LinearLayout.LayoutParams(0, WRAP, 1f).apply { if (k > 0) leftMargin = dp(6) })
+                    }
+                    c.addView(row, lp(6)); i += 3
+                }
+            }
         })
     }
 
