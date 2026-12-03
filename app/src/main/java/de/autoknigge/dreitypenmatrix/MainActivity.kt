@@ -157,13 +157,10 @@ class MainActivity : AppCompatActivity() {
             kopf.addView(ver, LinearLayout.LayoutParams(dp(28), dp(120)))
             c.addView(kopf, lp(6))
             c.addView(text("Enneagramm-Matrix – 27 Konstellationen, 162 Varianten", 13f, DIM).apply { gravity = Gravity.CENTER }, lp(2))
-            c.addView(text("Die Enneagramm-Matrix: 27 Konstellationen, 162 Varianten. Eine Typenkombination besteht aus drei Zahlen, je eine aus Herz (2, 3, 4), Kopf (5, 6, 7) und Bauch (8, 9, 1). Die Reihenfolge zeigt, welches Zentrum zuerst reagiert. Das ist eine Orientierung und keine Diagnose.", 13f, DIM), lp(4))
-            c.addView(bigButton("🔎", "Nachschlagen", "Du kennst deine drei Zahlen") { push { showTritypeHome() }; showTritypeLookup() }, lp(16))
-            c.addView(bigButton("📚", "Alle Konstellationen", "Die 27 Konstellationen mit Texten zum Lesen") { push { showTritypeHome() }; showTritypeGroups() }, lp(10))
-            c.addView(bigButton("🧭", "Konstellations-Test", "Etwa 5 Minuten, ich finde deine drei Zahlen") { push { showTritypeHome() }; triSel.clear(); showTritypeTest(0) }, lp(10))
-            val last = prefs.getString("tri_last", "") ?: ""
-            Tritype.parse(last)?.let { d -> c.addView(bigButton("💾", "Letztes Ergebnis", d.joinToString("")) { push { showTritypeHome() }; showTritypeResult(d) }, lp(10)) }
-            c.addView(text("Konzept und Konstellationsnamen: Katherine Fauvre (Tritype® ist eine eingetragene Marke von ihr). Diese App ist nicht mit ihr verbunden. Die Texte sind in eigenen Worten formuliert.", 11f, DIM), lp(22))
+            c.addView(text("Deine Charakterfixierung ist ein Konglomerat aus 162 Varianten, jeweils eine Komponente aus der Herz-, Kopf- und Bauchtriade. Die Reihenfolge zeigt, welches Zentrum zuerst reagiert.", 14f, DIM), lp(10))
+            c.addView(bigButton("🔎", "Direkteinstieg", "wenn du deine Konstellation kennst") { push { showTritypeHome() }; showTritypeLookup() }, lp(16))
+            c.addView(bigButton("📚", "Alle 162 Konstellationen", "mit Texten zum Lesen") { push { showTritypeHome() }; showTritypeGroups() }, lp(10))
+            c.addView(bigButton("🧭", "Der 5-Minuten-Konstellations-Test", "") { push { showTritypeHome() }; triSel.clear(); showTritypeTest(0) }, lp(10))
         })
     }
 
@@ -177,6 +174,7 @@ class MainActivity : AppCompatActivity() {
                     push { showTritypeGroups() }; showTritypeResult(d)
                 }, lp(8))
             }
+            c.addView(text("Konzept und Konstellationsnamen: Katherine Fauvre (Tritype® ist eine eingetragene Marke von ihr). Diese App ist nicht mit ihr verbunden. Die Texte sind in eigenen Worten formuliert.", 11f, DIM), lp(22))
         })
     }
 
