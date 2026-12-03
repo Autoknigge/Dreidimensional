@@ -22,6 +22,7 @@ class MainActivity : AppCompatActivity() {
     companion object {
         private const val URL_APPS = "https://autoknigge.de/apps/"
         private const val URL_IMPRINT = "https://autoknigge.de/impressum"
+        private const val URL_PRIVACY = "https://autoknigge.de/dreidimensional/datenschutz.html"
         private val GOLD = Color.parseColor("#D4AF37")
         private val INK = Color.parseColor("#F1EEDC")
         private val DIM = Color.parseColor("#B9C4BC")
@@ -50,6 +51,8 @@ class MainActivity : AppCompatActivity() {
         host = FrameLayout(this)
         root.addView(host, LinearLayout.LayoutParams(MATCH, 0, 1f))
         val footer = LinearLayout(this).apply { gravity = Gravity.CENTER; setPadding(dp(4), 0, dp(4), 0) }
+        footer.addView(link("Datenschutz", URL_PRIVACY))
+        footer.addView(text("·", 12f, GOLD))
         footer.addView(link("Impressum", URL_IMPRINT))
         footer.addView(text("·", 12f, GOLD))
         footer.addView(link("Weitere Apps", URL_APPS))
