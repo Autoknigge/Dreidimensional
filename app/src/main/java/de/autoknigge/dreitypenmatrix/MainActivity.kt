@@ -5,6 +5,10 @@ import android.graphics.Paint
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
+import android.view.ActionMode
+import android.view.Menu
+import android.view.MenuItem
+import android.widget.Toast
 import android.text.Editable
 import android.text.InputType
 import android.text.TextWatcher
@@ -149,6 +153,53 @@ class MainActivity : AppCompatActivity() {
         addView(text(Tritype.SHORT.getValue(t), 13f, sub))
     }
 
+    private var currentContent: View? = null
+    private var currentTitle = ""
+
+    /** Zeile mit „Senden“ und „Als PDF“ für die ganze Seite. */
+    private fun addShareBar(c: LinearLayout, title: () -> String) {
+        val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; tag = Export.NO_SHARE }
+        row.addView(triChip("📤 Senden", false) {
+            val items = Export.collect(currentContent ?: return@triChip)
+            Export.sendText(this, title(), Export.plainText(items, title()))
+        }, LinearLayout.LayoutParams(0, WRAP, 1f))
+        row.addView(triChip("📄 Als PDF", false) {
+            try { Export.sendPdf(this, title(), Export.collect(currentContent ?: return@triChip)) }
+            catch (e: Exception) { Toast.makeText(this, "PDF konnte nicht erstellt werden.", Toast.LENGTH_LONG).show() }
+        }, LinearLayout.LayoutParams(0, WRAP, 1f).apply { leftMargin = dp(6) })
+        c.addView(row, lp(2))
+    }
+
+    /** Macht lange Texte markierbar; in der Auswahl gibt es „Senden“ und „Als PDF“ nur für den markierten Teil. */
+    private fun enableSelection(root: View) {
+        if (root is TextView) {
+            if (root.text.length > 30 && root.tag != Export.NO_SHARE) {
+                root.setTextIsSelectable(true)
+                root.customSelectionActionModeCallback = object : ActionMode.Callback {
+                    override fun onCreateActionMode(mode: ActionMode, menu: Menu): Boolean {
+                        menu.add(0, 9001, 0, "Senden"); menu.add(0, 9002, 1, "Als PDF"); return true
+                    }
+                    override fun onPrepareActionMode(mode: ActionMode, menu: Menu) = false
+                    override fun onActionItemClicked(mode: ActionMode, item: MenuItem): Boolean {
+                        if (item.itemId != 9001 && item.itemId != 9002) return false
+                        val a = root.selectionStart.coerceAtLeast(0); val b = root.selectionEnd.coerceAtLeast(0)
+                        val sel = root.text.substring(minOf(a, b), maxOf(a, b)).trim()
+                        mode.finish()
+                        if (sel.isEmpty()) return true
+                        val title = if (currentTitle.isNotEmpty()) currentTitle else "Dreidimensional"
+                        if (item.itemId == 9001) Export.sendText(this@MainActivity, title, sel + "\n\nDreidimensional – eine Idee von autoknigge.de")
+                        else try { Export.sendPdf(this@MainActivity, title, listOf(Export.Item(sel, false, 15f))) }
+                        catch (e: Exception) { Toast.makeText(this@MainActivity, "PDF konnte nicht erstellt werden.", Toast.LENGTH_LONG).show() }
+                        return true
+                    }
+                    override fun onDestroyActionMode(mode: ActionMode) {}
+                }
+            }
+            return
+        }
+        if (root is ViewGroup && !root.isClickable) for (i in 0 until root.childCount) enableSelection(root.getChildAt(i))
+    }
+
     private fun push(prev: () -> Unit) { back.add(prev) }
 
     private fun screen(title: String, backTo: (() -> Unit)?, content: (LinearLayout) -> Unit): LinearLayout {
@@ -168,6 +219,9 @@ class MainActivity : AppCompatActivity() {
         }
         val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(14), dp(6), dp(14), dp(14)) }
         content(col)
+        currentContent = col
+        currentTitle = title
+        enableSelection(col)
         root.addView(ScrollView(this).apply { addView(col, ViewGroup.LayoutParams(MATCH, WRAP)) }, LinearLayout.LayoutParams(MATCH, 0, 1f))
         host.addView(root, FrameLayout.LayoutParams(MATCH, MATCH))
         return root
@@ -269,7 +323,8 @@ class MainActivity : AppCompatActivity() {
         back.clear(); push { showTritypeHome() }
         val tints = intArrayOf(0xFFF28B82.toInt(), 0xFF81C995.toInt(), 0xFFFDD663.toInt(), 0xFF8AB4F8.toInt(), 0xFFC58AF9.toInt(), 0xFF78D9EC.toInt())
         screen("Warum Dreidimensional?", { showTritypeHome() }, { c ->
-            c.addView(text("Warum drei Dimensionen manchmal mehr erzählen als eine", 19f, GOLD, true), lp(6))
+            addShareBar(c) { "Warum Dreidimensional?" }
+            c.addView(text("Warum drei Dimensionen manchmal mehr erzählen als eine", 19f, GOLD, true), lp(10))
             c.addView(tintTile("Das Enneagramm eröffnet einen faszinierenden Zugang zur menschlichen Persönlichkeit. Es hilft uns, grundlegende Motivationen, innere Konflikte und wiederkehrende Verhaltensmuster zu verstehen. Doch ein Mensch lässt sich selten vollständig durch einen einzigen Typ beschreiben – auch dann nicht, wenn Flügel und Instinktvariante berücksichtigt werden.", tints[0 % tints.size]), lp(10))
             c.addView(tintTile("Die Betrachtung von drei Persönlichkeitsdimensionen eröffnet eine zusätzliche Perspektive: Sie verbindet die drei grundlegenden psychischen Zentren – Denken, Fühlen und Handeln – zu einem umfassenderen Persönlichkeitsbild.", tints[1 % tints.size]), lp(10))
             c.addView(tintTile("Dabei geht es nicht nur darum, welcher Typ ein Mensch ist, sondern auch darum, wie unterschiedliche innere Ausrichtungen zusammenwirken und sich gegenseitig prägen.", tints[2 % tints.size]), lp(10))
@@ -435,6 +490,7 @@ class MainActivity : AppCompatActivity() {
         screen("Konstellation ${d.joinToString("")}", { showTritypeGroups() }, { c ->
             val grp = Tritype.group(this, d)
             c.addView(titleTile("Konstellation", d, grp?.name ?: ""), lp(8))
+            addShareBar(c) { "Konstellation ${d.joinToString("-")} ${grp?.name ?: ""}".trim() }
             for (t in d) {
                 val ci = Tritype.centerIndex(t)
                 c.addView(typeTile(t, ci), lp(8))
@@ -593,6 +649,7 @@ class MainActivity : AppCompatActivity() {
             val grp = Tritype.group(this, d)
             val variant = Tritype.variant(this, d)
             c.addView(titleTile("Variante", d, variant?.name ?: ""), lp(8))
+            addShareBar(c) { "Variante ${d.joinToString("-")} ${variant?.name ?: ""}".trim() }
             if (grp != null) c.addView(bigButton("🧭", "Konstellation: ${grp.name}", "Überblick und alle sechs Varianten") {
                 push { showTritypeResult(d) }; showTritypeGroup(Tritype.key(d).map { it - '0' })
             }, lp(12))
