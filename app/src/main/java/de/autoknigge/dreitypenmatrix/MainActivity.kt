@@ -143,7 +143,19 @@ class MainActivity : AppCompatActivity() {
     private fun showTritypeHome() {
         back.clear()
         screen("", null, { c ->
-            c.addView(text("Dreidimensional", 30f, GOLD, true).apply { gravity = Gravity.CENTER }, lp(14))
+            val versionName = try { packageManager.getPackageInfo(packageName, 0).versionName ?: "" } catch (e: Exception) { "" }
+            val kopf = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; clipChildren = false }
+            kopf.addView(android.widget.ImageView(this).apply {
+                setImageResource(R.drawable.logo_quer); adjustViewBounds = true
+                scaleType = android.widget.ImageView.ScaleType.FIT_CENTER
+                contentDescription = "Dreidimensional – 162 Enneagramm-Varianten"
+            }, LinearLayout.LayoutParams(0, WRAP, 1f))
+            val ver = FrameLayout(this).apply { clipChildren = false }
+            ver.addView(text("Version $versionName", 12f, DIM).apply {
+                gravity = Gravity.CENTER; rotation = 270f; maxLines = 1
+            }, FrameLayout.LayoutParams(dp(120), dp(28), Gravity.CENTER))
+            kopf.addView(ver, LinearLayout.LayoutParams(dp(28), dp(120)))
+            c.addView(kopf, lp(6))
             c.addView(text("Enneagramm-Matrix – 27 Konstellationen, 162 Varianten", 13f, DIM).apply { gravity = Gravity.CENTER }, lp(2))
             c.addView(text("Die Enneagramm-Matrix: 27 Konstellationen, 162 Varianten. Eine Typenkombination besteht aus drei Zahlen, je eine aus Herz (2, 3, 4), Kopf (5, 6, 7) und Bauch (8, 9, 1). Die Reihenfolge zeigt, welches Zentrum zuerst reagiert. Das ist eine Orientierung und keine Diagnose.", 13f, DIM), lp(4))
             c.addView(bigButton("🔎", "Nachschlagen", "Du kennst deine drei Zahlen") { push { showTritypeHome() }; showTritypeLookup() }, lp(16))
