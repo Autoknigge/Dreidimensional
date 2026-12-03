@@ -31,6 +31,7 @@ android {
         targetSdk = 36
         manifestPlaceholders["admobAppId"] = admobAppId
         buildConfigField("String", "ADMOB_BANNER_ID", "\"$admobBannerId\"")
+        buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"\"")
         buildConfigField("String", "ADMOB_OPEN_ID", "\"$admobOpenId\"")
         // Version zählt mit jedem Commit auf main: 1.0, 1.1 … 1.9, 2.0 (Play Store verlangt steigende Codes).
         val commits = runCatching {
