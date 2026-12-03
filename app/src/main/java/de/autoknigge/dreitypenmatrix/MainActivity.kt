@@ -73,7 +73,7 @@ class MainActivity : AppCompatActivity() {
         }
         root.addView(adBox, LinearLayout.LayoutParams(MATCH, WRAP))
         setContentView(root)
-        adManager = AdManager(this, adBox, adSettings, true, false) // Banner und Start-Anzeige
+        adManager = AdManager(this, adBox, adSettings, true, true) // Banner, Start-Anzeige, Anzeige nach dem Test
         showIntro { adManager.start() }
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
@@ -161,7 +161,7 @@ class MainActivity : AppCompatActivity() {
         AlertDialog.Builder(this)
             .setTitle("Kostenlos dank Werbung")
             .setMessage(
-                "Diese App ist kostenlos und finanziert sich durch Werbung: ein Banner am unteren Rand und beim Start eine Anzeige.\n\n" +
+                "Diese App ist kostenlos und finanziert sich durch Werbung: ein Banner am unteren Rand, beim Start eine Anzeige und nach dem Test eine weitere.\n\n" +
                     "Im nächsten Schritt kannst du der Nutzung deiner Daten für Werbezwecke zustimmen und damit die kostenlose App unterstützen. " +
                     "Deine Auswahl kannst du jederzeit unter „Werbe-Einstellungen“ ändern."
             )
@@ -473,6 +473,7 @@ class MainActivity : AppCompatActivity() {
             val d = triOrder.map { triPick[it] }
             prefs.edit().putString("tri_last", d.joinToString("")).apply()
             showTritypeResult(d)
+            adManager.showInterstitialIfDue()
             return
         }
         screen(if (n == 0) "Reihenfolge (1 von 2)" else "Reihenfolge (2 von 2)", {
