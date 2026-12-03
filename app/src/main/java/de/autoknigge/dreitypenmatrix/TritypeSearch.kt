@@ -158,7 +158,7 @@ object TritypeSearch {
         for (e in all) {
             var sc = 0
             for (o in exactOrders) { if (e.order == o) sc += 1000 else if (e.key == o.toList().sorted().joinToString("")) sc += 300 }
-            for (set in digitFilters) { if (set.any { it in e.order }) sc += 8 + (if (e.order[0] - '0' in set) 6 else 0) else sc -= 100 }
+            for (set in digitFilters) { if (set.any { e.order.contains('0' + it) }) sc += 8 + (if (e.order[0] - '0' in set) 6 else 0) else sc -= 100 }
             var matchedAll = true
             for ((i, t) in qt.withIndex()) {
                 var best = 0
@@ -170,7 +170,7 @@ object TritypeSearch {
                 val ts = typeSets[i]
                 if (ts.isNotEmpty()) {
                     val lead = e.order[0] - '0'
-                    val bonus = when { lead in ts -> 24; ts.any { it in e.order } -> 12; else -> 0 }
+                    val bonus = when { lead in ts -> 24; ts.any { e.order.contains('0' + it) } -> 12; else -> 0 }
                     best = maxOf(best, bonus)
                 }
                 if (best == 0) matchedAll = false
