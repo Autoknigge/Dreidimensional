@@ -158,16 +158,16 @@ class MainActivity : AppCompatActivity() {
             c.addView(kopf, lp(6))
             c.addView(text("Enneagramm-Matrix – 27 Konstellationen, 162 Varianten", 13f, DIM).apply { gravity = Gravity.CENTER }, lp(2))
             c.addView(text("Deine Charakterfixierung ist ein Konglomerat aus 162 Varianten, jeweils eine Komponente aus der Herz-, Kopf- und Bauchtriade. Die Reihenfolge zeigt, welches Zentrum zuerst reagiert.", 14f, DIM), lp(10))
-            c.addView(bigButton("🔎", "Direkteinstieg", "wenn du deine Konstellation kennst") { push { showTritypeHome() }; showTritypeLookup() }, lp(16))
-            c.addView(bigButton("📚", "Alle 162 Konstellationen", "mit Texten zum Lesen") { push { showTritypeHome() }; showTritypeGroups() }, lp(10))
-            c.addView(bigButton("🧭", "Der 5-Minuten-Konstellations-Test", "") { push { showTritypeHome() }; triSel.clear(); showTritypeTest(0) }, lp(10))
+            c.addView(bigButton("🔎", "Direkteinstieg", "wenn du deine Variante kennst") { push { showTritypeHome() }; showTritypeLookup() }, lp(16))
+            c.addView(bigButton("📚", "Alle 27 Konstellationen", "mit 162 Varianten zum Lesen") { push { showTritypeHome() }; showTritypeGroups() }, lp(10))
+            c.addView(bigButton("🧭", "Der 5-Minuten-Test", "findet deine Konstellation und Variante") { push { showTritypeHome() }; triSel.clear(); showTritypeTest(0) }, lp(10))
         })
     }
 
     private fun showTritypeGroups() {
         back.clear(); push { showTritypeHome() }
         screen("Alle Konstellationen", { showTritypeHome() }, { c ->
-            c.addView(text("Tippe eine Typenkombination an. Du siehst den Text und, wo vorhanden, die ausführlichen Varianten je Reihenfolge.", 13f, DIM), lp(4))
+            c.addView(text("Tippe eine Konstellation an. Du siehst den Text und, wo vorhanden, die ausführlichen Varianten je Reihenfolge.", 13f, DIM), lp(4))
             for ((key, name, detailed) in Tritype.all(this)) {
                 val d = key.map { it - '0' }
                 c.addView(bigButton(key, name, if (detailed) "mit ausführlichen Varianten" else "Konstellationstext") {
@@ -181,7 +181,7 @@ class MainActivity : AppCompatActivity() {
     private fun showTritypeLookup() {
         back.clear(); push { showTritypeHome() }
         val pick = intArrayOf(0, 0, 0)
-        screen("Konstellation nachschlagen", { showTritypeHome() }, { c ->
+        screen("Variante nachschlagen", { showTritypeHome() }, { c ->
             c.addView(text("Wähle aus jedem Zentrum eine Zahl und dann die Reihenfolge.", 13f, DIM), lp(4))
             val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
             c.addView(box, lp(0))
@@ -268,7 +268,7 @@ class MainActivity : AppCompatActivity() {
     private fun showTritypeTie(ci: Int, tied: List<Int>) {
         back.clear(); push { showTritypeCenter(ci) }
         screen("${Tritype.CENTERS[ci].name}: Entscheidung", { showTritypeCenter(ci) }, { c ->
-            c.addView(text("Zwei oder mehr Strukturvarianten passen gleich gut. Welche trifft dich im Kern am ehesten?", 14f, INK), lp(6))
+            c.addView(text("Zwei oder mehr Konstellationen passen gleich gut. Welche trifft dich im Kern am ehesten?", 14f, INK), lp(6))
             for (t in tied) {
                 c.addView(bigButton("$t", Tritype.NAMES.getValue(t), Tritype.SHORT.getValue(t)) {
                     triPick[ci] = t; showTritypeTest(ci + 1)
@@ -301,7 +301,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun showTritypeResult(d: List<Int>) {
         back.clear(); push { showTritypeHome() }
-        screen("Deine Konstellation ${d.joinToString("")}", { showTritypeHome() }, { c ->
+        screen("Deine Variante ${d.joinToString("")}", { showTritypeHome() }, { c ->
             val grp = Tritype.group(this, d)
             c.addView(text(d.joinToString(" – "), 34f, GOLD, true).apply { gravity = Gravity.CENTER }, lp(10))
             if (grp != null) c.addView(text(grp.name, 18f, INK, true).apply { gravity = Gravity.CENTER }, lp(2))
@@ -361,7 +361,7 @@ class MainActivity : AppCompatActivity() {
             c.addView(text(flow, 14f, INK), lp(4))
             for ((i, line) in perPos.withIndex()) c.addView(text("${i + 1}. Zahl ${d[i]}: $line", 13f, DIM), lp(6))
             c.addView(text("Die erste Zahl prägt die Grundidentität und das bevorzugte Erleben, die zweite beeinflusst, wie du deine Bedürfnisse verfolgst, die dritte wirkt als ergänzende Strategie oder Hintergrundtendenz. Das ist eine allgemeine Deutung nach dem Muster Herz, Kopf, Bauch und gilt für jede Typenstruktur, keine offizielle Typenlehre.", 11f, DIM), lp(8))
-            c.addView(text("Die sechs Reihenfolgen dieser Typenkombination (antippen)", 13f, GOLD, true), lp(18))
+            c.addView(text("Die sechs Varianten dieser Konstellation (antippen)", 13f, GOLD, true), lp(18))
             val os = Tritype.orders(d)
             for (rowStart in 0..3 step 3) {
                 val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
