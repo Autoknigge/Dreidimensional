@@ -175,7 +175,7 @@ class MainActivity : AppCompatActivity() {
                     push { showTritypeGroups() }; showTritypeGroup(key.map { it - '0' })
                 }, lp(8))
             }
-            c.addView(text("Konzept und Konstellationsnamen: Katherine Fauvre (Tritype® ist eine eingetragene Marke von ihr). Diese App ist nicht mit ihr verbunden. Die Texte sind in eigenen Worten formuliert.", 11f, DIM), lp(22))
+            c.addView(text("Eigene Forschung und Zusammenstellung von Marc Krekler aus einem breiten Informationsfeld. Das Enneagramm ist ein Modell zur Selbstreflexion und Orientierung, keine Diagnose.", 11f, DIM), lp(22))
         })
     }
 

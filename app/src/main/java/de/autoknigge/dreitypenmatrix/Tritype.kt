@@ -5,7 +5,7 @@ import org.json.JSONObject
 
 /**
  * Tritype: je eine Zahl aus Herz, Kopf und Bauch (z. B. 468). Die Reihenfolge zeigt, welches Zentrum zuerst reagiert.
- * Konzept und Gruppennamen: Katherine Fauvre (Tritype ist eine eingetragene Marke von ihr). Alle Texte sind in eigenen Worten
+ * Eigene Forschung und Zusammenstellung von Marc Krekler.
  * formuliert. Gruppentexte liegen in assets/tritype.json (Schlüssel = die drei Zahlen aufsteigend sortiert, z. B. "468").
  */
 object Tritype {
