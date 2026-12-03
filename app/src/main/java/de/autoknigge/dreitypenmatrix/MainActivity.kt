@@ -5,6 +5,11 @@ import android.graphics.Paint
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
+import android.text.Editable
+import android.text.InputType
+import android.text.TextWatcher
+import android.view.inputmethod.EditorInfo
+import android.widget.EditText
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -203,7 +208,8 @@ class MainActivity : AppCompatActivity() {
             c.addView(kopf, lp(6))
             c.addView(text("Enneagramm-Matrix – 27 Konstellationen, 162 Varianten", 13f, DIM).apply { gravity = Gravity.CENTER }, lp(2))
             c.addView(text("Deine Charakterfixierung ist ein Konglomerat aus 162 Varianten, jeweils eine Komponente aus der Herz-, Kopf- und Bauchtriade. Die Reihenfolge zeigt, welches Zentrum zuerst reagiert.", 14f, DIM), lp(10))
-            c.addView(bigButton("🔎", "Direkteinstieg", "wenn du deine Variante kennst") { push { showTritypeHome() }; showTritypeLookup() }, lp(16))
+            c.addView(bigButton("🔍", "Suchen", "Zahl, Name oder Stichwort") { push { showTritypeHome() }; showTritypeSearch() }, lp(16))
+            c.addView(bigButton("🔎", "Direkteinstieg", "wenn du deine Variante kennst") { push { showTritypeHome() }; showTritypeLookup() }, lp(10))
             c.addView(bigButton("📚", "27 Konstellationen", "der Überblick") { push { showTritypeHome() }; showTritypeGroups() }, lp(10))
             c.addView(bigButton("🧩", "162 Varianten", "alle Namen und Texte zum Lesen") { push { showTritypeHome() }; showTritypeVariants() }, lp(10))
             c.addView(bigButton("🧭", "Der 5-Minuten-Test", "findet deine Konstellation und Variante") { push { showTritypeHome() }; triSel.clear(); showTritypeTest(0) }, lp(10))
@@ -220,6 +226,89 @@ class MainActivity : AppCompatActivity() {
                 }, lp(8))
             }
             c.addView(text("Eigene Forschung und Zusammenstellung von Marc Krekler aus einem breiten Informationsfeld. Das Enneagramm ist ein Modell zur Selbstreflexion und Orientierung, keine Diagnose.", 11f, DIM), lp(22))
+        })
+    }
+
+    private var lastSearch = ""
+
+    private fun showTritypeSearch() {
+        back.clear(); push { showTritypeHome() }
+        screen("Suchen", { showTritypeHome() }, { c ->
+            val input = EditText(this).apply {
+                hint = "z. B. 925, 9-2-5, Helfer, Sinnsucher"
+                setHintTextColor(DIM); setTextColor(INK); textSize = 17f
+                background = card(); setPadding(dp(14), dp(12), dp(14), dp(12))
+                inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+                imeOptions = EditorInfo.IME_ACTION_SEARCH
+                setSingleLine(true)
+                setText(lastSearch)
+                setSelection(text.length)
+            }
+            c.addView(input, lp(4))
+            val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+            c.addView(box, lp(6))
+
+            fun setQuery(q: String) { input.setText(q); input.setSelection(input.text.length) }
+            fun chips(labels: List<String>, onTap: (String) -> Unit) {
+                var i = 0
+                while (i < labels.size) {
+                    val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+                    for (k in 0..2) {
+                        if (i + k >= labels.size) break
+                        val l = labels[i + k]
+                        row.addView(triChip(l, false) { onTap(l) }, LinearLayout.LayoutParams(0, WRAP, 1f).apply { if (k > 0) leftMargin = dp(6) })
+                    }
+                    box.addView(row, lp(6)); i += 3
+                }
+            }
+            fun render() {
+                box.removeAllViews()
+                val q = input.text.toString()
+                lastSearch = q
+                if (q.isBlank()) {
+                    box.addView(text("Du kannst Zahlen so schreiben: 925, 9-2-5, 9 2 5 oder 9/2/5. Auch Teile wie 92 oder eine einzelne Zahl gehen. Dazu passen Namen (Friedensstifter), Typen (Helfer, Typ 2) und Stichwörter. Kleine Tippfehler sind kein Problem.", 13f, DIM), lp(8))
+                    box.addView(text("Zum Ausprobieren", 13f, GOLD, true), lp(14))
+                    chips(listOf("925", "9-2-5", "Helfer", "Sinnsucher", "Typ 8", "Friedensstifter")) { setQuery(it) }
+                    return
+                }
+                val r = TritypeSearch.search(this, q)
+                if (r.note != null) box.addView(text(r.note, 13f, DIM), lp(6))
+                if (r.didYouMean != null) {
+                    box.addView(text("Meintest du …", 13f, GOLD, true), lp(6))
+                    chips(listOf(r.didYouMean)) { setQuery(it) }
+                }
+                if (r.hints.isNotEmpty()) {
+                    box.addView(text("Vorschläge", 13f, GOLD, true), lp(10))
+                    chips(r.hints) { h ->
+                        val parts = input.text.toString().trimEnd().split(" ").toMutableList()
+                        if (parts.isNotEmpty()) parts[parts.size - 1] = h
+                        setQuery(parts.joinToString(" "))
+                    }
+                }
+                if (r.entries.isEmpty()) {
+                    box.addView(text("Nichts gefunden. Versuche eine Zahl (z. B. 925), einen Typ (z. B. Helfer) oder ein Stichwort.", 14f, INK), lp(14))
+                    return
+                }
+                val first = r.entries[0]
+                if (first.second >= 500) {
+                    val key = first.first.key
+                    box.addView(bigButton(key, "Konstellation: ${first.first.groupName}", "Überblick und alle sechs Varianten") {
+                        push { showTritypeSearch() }; showTritypeGroup(key.map { it - '0' })
+                    }, lp(12))
+                }
+                box.addView(text("${r.entries.size} Varianten", 13f, GOLD, true), lp(14))
+                for ((e, _) in r.entries) {
+                    box.addView(bigButton(e.order, e.name, "Konstellation: ${e.groupName}") {
+                        push { showTritypeSearch() }; showTritypeResult(e.order.map { it - '0' })
+                    }, lp(6))
+                }
+            }
+            input.addTextChangedListener(object : TextWatcher {
+                override fun beforeTextChanged(s: CharSequence?, st: Int, c1: Int, a: Int) {}
+                override fun onTextChanged(s: CharSequence?, st: Int, b: Int, c2: Int) {}
+                override fun afterTextChanged(s: Editable?) { render() }
+            })
+            render()
         })
     }
 
