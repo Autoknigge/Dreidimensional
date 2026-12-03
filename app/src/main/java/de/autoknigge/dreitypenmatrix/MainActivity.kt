@@ -125,12 +125,15 @@ class MainActivity : AppCompatActivity() {
     }
 
     /** Titelkachel (orange wie „Optimales Ladefenster“ in der Solarprognose) mit den drei Zahlen und dem Namen. */
-    private fun titleTile(d: List<Int>, name: String): View = LinearLayout(this).apply {
+    private fun titleTile(label: String, d: List<Int>, name: String): View = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
         gravity = Gravity.CENTER_HORIZONTAL
         setBackgroundResource(R.drawable.bg_titelkachel)
         setPadding(dp(16), dp(14), dp(16), dp(16))
-        addView(text(d.joinToString(" – "), 34f, Color.BLACK, true).apply { gravity = Gravity.CENTER })
+        addView(text("$label ${d.joinToString("-")}", 30f, Color.BLACK, true).apply {
+            gravity = Gravity.CENTER; maxLines = 1
+            androidx.core.widget.TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(this, 16, 30, 1, android.util.TypedValue.COMPLEX_UNIT_SP)
+        }, LinearLayout.LayoutParams(MATCH, WRAP))
         if (name.isNotEmpty()) addView(text(name, 19f, Color.BLACK, true).apply { gravity = Gravity.CENTER }, lp(2))
     }
 
@@ -364,7 +367,7 @@ class MainActivity : AppCompatActivity() {
     private fun showTritypeGroup(d: List<Int>) {
         screen("Konstellation ${d.joinToString("")}", { showTritypeGroups() }, { c ->
             val grp = Tritype.group(this, d)
-            c.addView(titleTile(d, grp?.name ?: ""), lp(8))
+            c.addView(titleTile("Konstellation", d, grp?.name ?: ""), lp(8))
             for (t in d) {
                 val ci = Tritype.centerIndex(t)
                 c.addView(typeTile(t, ci), lp(8))
@@ -522,7 +525,7 @@ class MainActivity : AppCompatActivity() {
         screen("Deine Variante ${d.joinToString("")}", { showTritypeHome() }, { c ->
             val grp = Tritype.group(this, d)
             val variant = Tritype.variant(this, d)
-            c.addView(titleTile(d, variant?.name ?: ""), lp(8))
+            c.addView(titleTile("Variante", d, variant?.name ?: ""), lp(8))
             if (grp != null) c.addView(bigButton("🧭", "Konstellation: ${grp.name}", "Überblick und alle sechs Varianten") {
                 push { showTritypeResult(d) }; showTritypeGroup(Tritype.key(d).map { it - '0' })
             }, lp(12))
