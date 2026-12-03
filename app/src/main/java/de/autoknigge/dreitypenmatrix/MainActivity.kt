@@ -157,7 +157,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun showTritypeGroups() {
         back.clear(); push { showTritypeHome() }
-        screen("Alle Gruppen", { showTritypeHome() }, { c ->
+        screen("Alle Konstellationen", { showTritypeHome() }, { c ->
             c.addView(text("Tippe eine Typenkombination an. Du siehst den Text und, wo vorhanden, die ausführlichen Varianten je Reihenfolge.", 13f, DIM), lp(4))
             for ((key, name, detailed) in Tritype.all(this)) {
                 val d = key.map { it - '0' }
@@ -291,7 +291,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun showTritypeResult(d: List<Int>) {
         back.clear(); push { showTritypeHome() }
-        screen("Dein Tritype ${d.joinToString("")}", { showTritypeHome() }, { c ->
+        screen("Deine Konstellation ${d.joinToString("")}", { showTritypeHome() }, { c ->
             val grp = Tritype.group(this, d)
             c.addView(text(d.joinToString(" – "), 34f, GOLD, true).apply { gravity = Gravity.CENTER }, lp(10))
             if (grp != null) c.addView(text(grp.name, 18f, INK, true).apply { gravity = Gravity.CENTER }, lp(2))
@@ -314,7 +314,7 @@ class MainActivity : AppCompatActivity() {
                     c.addView(text(basis, 15f, INK), lp(4))
                 }
             } else {
-                c.addView(text("Zu dieser Gruppe (${Tritype.key(d)}) ist noch kein Text hinterlegt. Die drei Zahlen oben beschreiben ihre Bausteine.", 13f, DIM), lp(18))
+                c.addView(text("Zu dieser Konstellation (${Tritype.key(d)}) ist noch kein Text hinterlegt. Die drei Zahlen oben beschreiben ihre Bausteine.", 13f, DIM), lp(18))
             }
             val variant = Tritype.variant(this, d)
             if (variant != null) {
