@@ -19,7 +19,7 @@ Das bietet die App:
 • 162 Varianten: für jede Reihenfolge ein eigener Name, Kurzprofil, Stärken, Schattenseiten und innere Ausrichtung
 • Konstellations-Test: in etwa 5 Minuten zu deinen drei Zahlen
 • Nachschlagen: tippe eine Konstellation an und wechsle zwischen den sechs Reihenfolgen
-• Texte komplett offline lesbar, ohne Konto; kostenlos mit Werbung (Banner und Start-Anzeige)
+• Texte komplett offline lesbar, ohne Konto; kostenlos mit Werbung (Banner, Start-Anzeige, Anzeige nach dem Test)
 
 Das Enneagramm ist ein Modell zur Selbstreflexion und Orientierung. Das Ergebnis ist eine Einladung zum Prüfen, kein Etikett und keine Diagnose. Die App ersetzt keine ärztliche, psychologische oder therapeutische Beratung.
 
