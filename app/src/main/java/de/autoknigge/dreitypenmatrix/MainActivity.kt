@@ -281,25 +281,41 @@ class MainActivity : AppCompatActivity() {
         })
     }
 
+    /** Variantenkachel in Zentrumsfarbe (Herz rot, Kopf grün, Bauch orange) mit drei Tönen. */
+    private fun variantTile(order: String, name: String, ci: Int, shade: Int, onClick: () -> Unit): View = LinearLayout(this).apply {
+        orientation = LinearLayout.HORIZONTAL
+        gravity = Gravity.CENTER_VERTICAL
+        val res = when (ci) {
+            0 -> intArrayOf(R.drawable.bg_var_herz_0, R.drawable.bg_var_herz_1, R.drawable.bg_var_herz_2)
+            1 -> intArrayOf(R.drawable.bg_var_kopf_0, R.drawable.bg_var_kopf_1, R.drawable.bg_var_kopf_2)
+            else -> intArrayOf(R.drawable.bg_var_bauch_0, R.drawable.bg_var_bauch_1, R.drawable.bg_var_bauch_2)
+        }
+        setBackgroundResource(res[shade % 3])
+        minimumHeight = dp(58)
+        setPadding(dp(16), dp(5), dp(18), dp(11))
+        isClickable = true
+        setOnClickListener { onClick() }
+        val head = if (ci == 2) 0xFF2B1204.toInt() else 0xFFFFE9A0.toInt()
+        val num = if (ci == 2) 0xFF3D1B07.toInt() else 0xFFFFDC94.toInt()
+        addView(text(order.toList().joinToString("-"), 15f, num, true), LinearLayout.LayoutParams(dp(62), WRAP))
+        addView(text(name, 16f, head, true), LinearLayout.LayoutParams(0, WRAP, 1f))
+        addView(text("›", 24f, head, true))
+    }
+
     private fun showTritypeByFirst() {
         back.clear(); push { showTritypeHome() }
         screen("Nach Hauptfixierung", { showTritypeHome() }, { c ->
-            c.addView(text("Geordnet nach der ersten Zahl, also dem Typ, der zuerst reagiert. Tippe eine Variante an.", 13f, DIM), lp(4))
+            c.addView(text("Geordnet nach der ersten Zahl, also dem Typ, der zuerst reagiert. Herz in Rot, Kopf in Grün, Bauch in Orange. Tippe eine Variante an.", 13f, DIM), lp(4))
             val all = Tritype.all(this).flatMap { (key, _, _) -> Tritype.orders(key.map { it - '0' }) }.sorted()
             for (t in 1..9) {
-                val mine = all.filter { it[0] - '0' == t }
-                c.addView(typeTile(t, Tritype.centerIndex(t)), lp(18))
-                var i = 0
-                while (i < mine.size) {
-                    val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-                    for (k in 0..2) {
-                        if (i + k >= mine.size) break
-                        val o = mine[i + k]
-                        row.addView(triChip(o.toList().joinToString("-"), false) {
-                            push { showTritypeByFirst() }; showTritypeResult(o.map { it - '0' })
-                        }, LinearLayout.LayoutParams(0, WRAP, 1f).apply { if (k > 0) leftMargin = dp(6) })
-                    }
-                    c.addView(row, lp(6)); i += 3
+                val ci = Tritype.centerIndex(t)
+                c.addView(typeTile(t, ci), lp(20))
+                for (o in all.filter { it[0] - '0' == t }) {
+                    val d = o.map { it - '0' }
+                    val second = d[1]
+                    val shade = Tritype.CENTERS[Tritype.centerIndex(second)].types.indexOf(second)
+                    val name = Tritype.variant(this, d)?.name ?: o
+                    c.addView(variantTile(o, name, ci, shade) { push { showTritypeByFirst() }; showTritypeResult(d) }, lp(8))
                 }
             }
         })
