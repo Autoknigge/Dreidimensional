@@ -124,6 +124,18 @@ class MainActivity : AppCompatActivity() {
         addView(text("›", 24f, GOLD, true))
     }
 
+    /** Farbige 3D-Kachel je Zentrum: Herz rot, Kopf grün, Bauch orange. */
+    private fun typeTile(t: Int, ci: Int): View = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        setBackgroundResource(when (ci) { 0 -> R.drawable.bg_kachel_herz; 1 -> R.drawable.bg_kachel_kopf; else -> R.drawable.bg_kachel_bauch })
+        minimumHeight = dp(64)
+        setPadding(dp(18), dp(8), dp(22), dp(13))
+        val head = if (ci == 2) 0xFF2B1204.toInt() else 0xFFFFE9A0.toInt()
+        val sub = if (ci == 2) 0xFF3D1B07.toInt() else 0xFFFFDC94.toInt()
+        addView(text("$t · ${Tritype.NAMES[t]}  (${Tritype.CENTERS[ci].name})", 17f, head, true))
+        addView(text(Tritype.SHORT.getValue(t), 13f, sub))
+    }
+
     private fun push(prev: () -> Unit) { back.add(prev) }
 
     private fun screen(title: String, backTo: (() -> Unit)?, content: (LinearLayout) -> Unit): LinearLayout {
@@ -334,11 +346,7 @@ class MainActivity : AppCompatActivity() {
             if (grp != null) c.addView(text(grp.name, 18f, INK, true).apply { gravity = Gravity.CENTER }, lp(2))
             for (t in d) {
                 val ci = Tritype.centerIndex(t)
-                c.addView(LinearLayout(this).apply {
-                    orientation = LinearLayout.VERTICAL; background = card(); setPadding(dp(14), dp(10), dp(14), dp(10))
-                    addView(text("$t · ${Tritype.NAMES[t]}  (${Tritype.CENTERS[ci].name})", 15f, INK, true))
-                    addView(text(Tritype.SHORT.getValue(t), 13f, DIM))
-                }, lp(8))
+                c.addView(typeTile(t, ci), lp(8))
             }
             if (grp != null) {
                 c.addView(text("Die Konstellation", 13f, GOLD, true), lp(18))
@@ -500,11 +508,7 @@ class MainActivity : AppCompatActivity() {
             }, lp(12))
             for (t in d) {
                 val ci = Tritype.centerIndex(t)
-                c.addView(LinearLayout(this).apply {
-                    orientation = LinearLayout.VERTICAL; background = card(); setPadding(dp(14), dp(10), dp(14), dp(10))
-                    addView(text("$t · ${Tritype.NAMES[t]}  (${Tritype.CENTERS[ci].name})", 15f, INK, true))
-                    addView(text(Tritype.SHORT.getValue(t), 13f, DIM))
-                }, lp(8))
+                c.addView(typeTile(t, ci), lp(8))
             }
             if (variant != null) {
                 c.addView(text("Deine Variante", 13f, GOLD, true), lp(18))
