@@ -99,7 +99,7 @@ class MainActivity : AppCompatActivity() {
         setPadding(dp(16), dp(6), dp(20), dp(11))
         isClickable = true
         setOnClickListener { onClick() }
-        addView(text(icon, 26f, INK).apply { gravity = Gravity.CENTER }, LinearLayout.LayoutParams(dp(48), WRAP))
+        addView(text(icon, if (icon.length > 2) 15f else 26f, if (icon.length > 2) GOLD else INK, icon.length > 2).apply { gravity = Gravity.CENTER }, LinearLayout.LayoutParams(dp(if (icon.length > 2) 52 else 48), WRAP))
         val col = LinearLayout(this@MainActivity).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(10), 0, 0, 0) }
         col.addView(text(title, 17f, INK, true))
         if (sub.isNotEmpty()) col.addView(text(sub, 13f, DIM))
@@ -160,7 +160,8 @@ class MainActivity : AppCompatActivity() {
             c.addView(text("Enneagramm-Matrix – 27 Konstellationen, 162 Varianten", 13f, DIM).apply { gravity = Gravity.CENTER }, lp(2))
             c.addView(text("Deine Charakterfixierung ist ein Konglomerat aus 162 Varianten, jeweils eine Komponente aus der Herz-, Kopf- und Bauchtriade. Die Reihenfolge zeigt, welches Zentrum zuerst reagiert.", 14f, DIM), lp(10))
             c.addView(bigButton("🔎", "Direkteinstieg", "wenn du deine Variante kennst") { push { showTritypeHome() }; showTritypeLookup() }, lp(16))
-            c.addView(bigButton("📚", "Alle 27 Konstellationen", "mit 162 Varianten zum Lesen") { push { showTritypeHome() }; showTritypeGroups() }, lp(10))
+            c.addView(bigButton("📚", "27 Konstellationen", "der Überblick") { push { showTritypeHome() }; showTritypeGroups() }, lp(10))
+            c.addView(bigButton("🧩", "162 Varianten", "alle Namen und Texte zum Lesen") { push { showTritypeHome() }; showTritypeVariants() }, lp(10))
             c.addView(bigButton("🧭", "Der 5-Minuten-Test", "findet deine Konstellation und Variante") { push { showTritypeHome() }; triSel.clear(); showTritypeTest(0) }, lp(10))
         })
     }
@@ -168,14 +169,67 @@ class MainActivity : AppCompatActivity() {
     private fun showTritypeGroups() {
         back.clear(); push { showTritypeHome() }
         screen("Alle Konstellationen", { showTritypeHome() }, { c ->
-            c.addView(text("Tippe eine Konstellation an. Du siehst den Text und, wo vorhanden, die ausführlichen Varianten je Reihenfolge.", 13f, DIM), lp(4))
-            for ((key, name, detailed) in Tritype.all(this)) {
-                val d = key.map { it - '0' }
-                c.addView(bigButton(key, name, if (detailed) "mit ausführlichen Varianten" else "Konstellationstext") {
-                    push { showTritypeGroups() }; showTritypeResult(d)
+            c.addView(text("Tippe eine Konstellation an. Du siehst ihren Überblick und ihre sechs Varianten.", 13f, DIM), lp(4))
+            for ((key, name, _) in Tritype.all(this)) {
+                c.addView(bigButton(key, name, "sechs Varianten") {
+                    push { showTritypeGroups() }; showTritypeGroup(key.map { it - '0' })
                 }, lp(8))
             }
             c.addView(text("Konzept und Konstellationsnamen: Katherine Fauvre (Tritype® ist eine eingetragene Marke von ihr). Diese App ist nicht mit ihr verbunden. Die Texte sind in eigenen Worten formuliert.", 11f, DIM), lp(22))
+        })
+    }
+
+    private fun showTritypeVariants() {
+        back.clear(); push { showTritypeHome() }
+        screen("162 Varianten", { showTritypeHome() }, { c ->
+            c.addView(text("Tippe eine Variante an. Sie sind nach Konstellationen geordnet.", 13f, DIM), lp(4))
+            for ((key, name, _) in Tritype.all(this)) {
+                c.addView(text("$key · $name", 14f, GOLD, true), lp(18))
+                for (o in Tritype.orders(key.map { it - '0' })) {
+                    val d = o.map { it - '0' }
+                    val vn = Tritype.variant(this, d)?.name ?: o
+                    c.addView(bigButton(o, vn, "") { push { showTritypeVariants() }; showTritypeResult(d) }, lp(6))
+                }
+            }
+        })
+    }
+
+    private fun showTritypeGroup(d: List<Int>) {
+        screen("Konstellation ${d.joinToString("")}", { showTritypeGroups() }, { c ->
+            val grp = Tritype.group(this, d)
+            c.addView(text(d.joinToString(" – "), 34f, GOLD, true).apply { gravity = Gravity.CENTER }, lp(10))
+            if (grp != null) c.addView(text(grp.name, 18f, INK, true).apply { gravity = Gravity.CENTER }, lp(2))
+            for (t in d) {
+                val ci = Tritype.centerIndex(t)
+                c.addView(LinearLayout(this).apply {
+                    orientation = LinearLayout.VERTICAL; background = card(); setPadding(dp(14), dp(10), dp(14), dp(10))
+                    addView(text("$t · ${Tritype.NAMES[t]}  (${Tritype.CENTERS[ci].name})", 15f, INK, true))
+                    addView(text(Tritype.SHORT.getValue(t), 13f, DIM))
+                }, lp(8))
+            }
+            if (grp != null) {
+                c.addView(text("Die Konstellation", 13f, GOLD, true), lp(18))
+                c.addView(text(grp.text, 15f, INK), lp(4))
+                fun block(title: String, f: String, size: Float = 14f, color: Int = INK) {
+                    val t = Tritype.field(this, d, f)
+                    if (t.isNotEmpty()) {
+                        if (title.isNotEmpty()) c.addView(text(title, 13f, GOLD, true), lp(18))
+                        c.addView(text(t, size, color), lp(if (title.isEmpty()) 10 else 4))
+                    }
+                }
+                block("", "compare", 14f, DIM)
+                block("Grundcharakter", "basis", 15f)
+                block("Die zentrale Unterscheidung", "distinction")
+                block("Die drei Ausrichtungen", "directions")
+                block("Zusammenfassende Charakterisierung", "closing")
+                block("", "orders_note", 11f, DIM)
+            }
+            c.addView(text("Die sechs Varianten", 13f, GOLD, true), lp(18))
+            for (o in Tritype.orders(d)) {
+                val od = o.map { it - '0' }
+                val vn = Tritype.variant(this, od)?.name ?: o
+                c.addView(bigButton(o, vn, "") { push { showTritypeGroup(d) }; showTritypeResult(od) }, lp(6))
+            }
         })
     }
 
@@ -305,7 +359,11 @@ class MainActivity : AppCompatActivity() {
         screen("Deine Variante ${d.joinToString("")}", { showTritypeHome() }, { c ->
             val grp = Tritype.group(this, d)
             c.addView(text(d.joinToString(" – "), 34f, GOLD, true).apply { gravity = Gravity.CENTER }, lp(10))
-            if (grp != null) c.addView(text(grp.name, 18f, INK, true).apply { gravity = Gravity.CENTER }, lp(2))
+            val variant = Tritype.variant(this, d)
+            if (variant != null) c.addView(text(variant.name, 18f, INK, true).apply { gravity = Gravity.CENTER }, lp(2))
+            if (grp != null) c.addView(bigButton("🧭", "Konstellation: ${grp.name}", "Überblick und alle sechs Varianten") {
+                push { showTritypeResult(d) }; showTritypeGroup(Tritype.key(d).map { it - '0' })
+            }, lp(12))
             for (t in d) {
                 val ci = Tritype.centerIndex(t)
                 c.addView(LinearLayout(this).apply {
@@ -314,22 +372,8 @@ class MainActivity : AppCompatActivity() {
                     addView(text(Tritype.SHORT.getValue(t), 13f, DIM))
                 }, lp(8))
             }
-            if (grp != null) {
-                c.addView(text("Die Konstellation", 13f, GOLD, true), lp(18))
-                c.addView(text(grp.text, 15f, INK), lp(4))
-                val cmp = Tritype.field(this, d, "compare")
-                if (cmp.isNotEmpty()) c.addView(text(cmp, 14f, DIM), lp(10))
-                val basis = Tritype.field(this, d, "basis")
-                if (basis.isNotEmpty()) {
-                    c.addView(text("Grundcharakter", 13f, GOLD, true), lp(18))
-                    c.addView(text(basis, 15f, INK), lp(4))
-                }
-            } else {
-                c.addView(text("Zu dieser Konstellation (${Tritype.key(d)}) ist noch kein Text hinterlegt. Die drei Zahlen oben beschreiben ihre Bausteine.", 13f, DIM), lp(18))
-            }
-            val variant = Tritype.variant(this, d)
             if (variant != null) {
-                c.addView(text("Deine Variante: ${variant.name}", 16f, GOLD, true), lp(18))
+                c.addView(text("Deine Variante", 13f, GOLD, true), lp(18))
                 if (variant.tag.isNotEmpty()) c.addView(text(variant.tag, 13f, DIM), lp(2))
                 if (variant.summary.isNotEmpty()) c.addView(text(variant.summary, 14f, INK), lp(8))
                 c.addView(text(variant.text, 15f, INK), lp(8))
@@ -339,23 +383,6 @@ class MainActivity : AppCompatActivity() {
                 if (variant.motto.isNotEmpty()) c.addView(text(variant.motto, 14f, INK), lp(8))
                 if (variant.lead.isNotEmpty()) c.addView(text("Grundausrichtung: ${variant.lead}" + (if (variant.leadText.isNotEmpty()) ". ${variant.leadText}" else ""), 13f, DIM), lp(10))
                 if (variant.second.isNotEmpty()) c.addView(text("Zweite Zahl (${d[1]}): ${variant.second}", 13f, DIM), lp(4))
-                val on = Tritype.ordersNote(this, d)
-                if (on.isNotEmpty()) c.addView(text(on, 11f, DIM), lp(8))
-                val dist = Tritype.field(this, d, "distinction")
-                if (dist.isNotEmpty()) {
-                    c.addView(text("Die zentrale Unterscheidung", 13f, GOLD, true), lp(18))
-                    c.addView(text(dist, 14f, INK), lp(4))
-                }
-                val dirs = Tritype.field(this, d, "directions")
-                if (dirs.isNotEmpty()) {
-                    c.addView(text("Die drei Ausrichtungen", 13f, GOLD, true), lp(18))
-                    c.addView(text(dirs, 14f, INK), lp(4))
-                }
-                val closing = Tritype.field(this, d, "closing")
-                if (closing.isNotEmpty()) {
-                    c.addView(text("Zusammenfassende Charakterisierung", 13f, GOLD, true), lp(18))
-                    c.addView(text(closing, 14f, INK), lp(4))
-                }
             }
             val (flow, perPos) = Tritype.nuance(d)
             c.addView(text("Was deine Reihenfolge ändert", 13f, GOLD, true), lp(18))
