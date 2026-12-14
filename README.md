@@ -1,4 +1,4 @@
-# Dreidimensional
+# 3D-Enneagramm
 
 Enneagramm-Matrix – Nachschlagewerk und Test, 27 Konstellationen, 162 Varianten. Texte komplett offline lesbar; kostenlos mit Werbung (Google AdMob).
 

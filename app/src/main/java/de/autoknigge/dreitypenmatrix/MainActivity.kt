@@ -26,7 +26,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.WindowCompat
 
-/** Dreidimensional: Nachschlagewerk und Test zur Enneagramm-Matrix (27 Konstellationen, 162 Varianten). */
+/** 3D-Enneagramm: Nachschlagewerk und Test zur Enneagramm-Matrix (27 Konstellationen, 162 Varianten). */
 class MainActivity : AppCompatActivity() {
 
     companion object {
@@ -186,8 +186,8 @@ class MainActivity : AppCompatActivity() {
                         val sel = root.text.substring(minOf(a, b), maxOf(a, b)).trim()
                         mode.finish()
                         if (sel.isEmpty()) return true
-                        val title = if (currentTitle.isNotEmpty()) currentTitle else "Dreidimensional"
-                        if (item.itemId == 9001) Export.sendText(this@MainActivity, title, sel + "\n\nDreidimensional – eine Idee von autoknigge.de")
+                        val title = if (currentTitle.isNotEmpty()) currentTitle else "3D-Enneagramm"
+                        if (item.itemId == 9001) Export.sendText(this@MainActivity, title, sel + "\n\n3D-Enneagramm – eine Idee von autoknigge.de")
                         else try { Export.sendPdf(this@MainActivity, title, listOf(Export.Item(sel, false, 15f))) }
                         catch (e: Exception) { Toast.makeText(this@MainActivity, "PDF konnte nicht erstellt werden.", Toast.LENGTH_LONG).show() }
                         return true
@@ -297,7 +297,7 @@ class MainActivity : AppCompatActivity() {
             kopf.addView(android.widget.ImageView(this).apply {
                 setImageResource(R.drawable.logo_quer); adjustViewBounds = true
                 scaleType = android.widget.ImageView.ScaleType.FIT_CENTER
-                contentDescription = "Dreidimensional – 162 Enneagramm-Varianten"
+                contentDescription = "3D-Enneagramm – 162 Enneagramm-Varianten"
             }, LinearLayout.LayoutParams(0, WRAP, 1f))
             val ver = FrameLayout(this).apply { clipChildren = false }
             ver.addView(text("Version $versionName", 12f, DIM).apply {
@@ -305,7 +305,7 @@ class MainActivity : AppCompatActivity() {
             }, FrameLayout.LayoutParams(dp(120), dp(28), Gravity.CENTER))
             kopf.addView(ver, LinearLayout.LayoutParams(dp(28), dp(120)))
             c.addView(kopf, lp(6))
-            c.addView(bigButton("💡", "Warum Dreidimensional?", "Eine kurze Einleitung") { push { showTritypeHome() }; showTritypeIntro() }, lp(16))
+            c.addView(bigButton("💡", "Warum 3D-Enneagramm?", "Eine kurze Einleitung") { push { showTritypeHome() }; showTritypeIntro() }, lp(16))
             c.addView(bigButton("🔍", "Suchen", "Zahl, Name oder Stichwort") { push { showTritypeHome() }; showTritypeSearch() }, lp(10))
             c.addView(bigButton("🔢", "Hauptfixierungen", "alle 1er, 2er, 3er … der Reihe nach") { push { showTritypeHome() }; showTritypeByFirst() }, lp(10))
             c.addView(bigButton("📚", "27 Konstellationen", "der Überblick") { push { showTritypeHome() }; showTritypeGroups() }, lp(10))
@@ -342,8 +342,8 @@ class MainActivity : AppCompatActivity() {
     private fun showTritypeIntro() {
         back.clear(); push { showTritypeHome() }
         val tints = intArrayOf(0xFFF28B82.toInt(), 0xFF81C995.toInt(), 0xFFFDD663.toInt(), 0xFF8AB4F8.toInt(), 0xFFC58AF9.toInt(), 0xFF78D9EC.toInt())
-        screen("Warum Dreidimensional?", { showTritypeHome() }, { c ->
-            addShareBar(c) { "Warum Dreidimensional?" }
+        screen("Warum 3D-Enneagramm?", { showTritypeHome() }, { c ->
+            addShareBar(c) { "Warum 3D-Enneagramm?" }
             c.addView(text("Warum drei Dimensionen manchmal mehr erzählen als eine", 19f, GOLD, true), lp(10))
             c.addView(tintTile("Das Enneagramm eröffnet einen faszinierenden Zugang zur menschlichen Persönlichkeit. Es hilft uns, grundlegende Motivationen, innere Konflikte und wiederkehrende Verhaltensmuster zu verstehen. Doch ein Mensch lässt sich selten vollständig durch einen einzigen Typ beschreiben – auch dann nicht, wenn Flügel und Instinktvariante berücksichtigt werden.", tints[0 % tints.size]), lp(10))
             c.addView(tintTile("Die Betrachtung von drei Persönlichkeitsdimensionen eröffnet eine zusätzliche Perspektive: Sie verbindet die drei grundlegenden psychischen Zentren – Denken, Fühlen und Handeln – zu einem umfassenderen Persönlichkeitsbild.", tints[1 % tints.size]), lp(10))
@@ -352,7 +352,7 @@ class MainActivity : AppCompatActivity() {
             c.addView(tintTile("Während Flügel und Subtypen die Ausprägungen eines Grundtyps näher beschreiben, macht die dreidimensionale Betrachtung sichtbar, welche weiteren Persönlichkeitsmuster neben der dominanten Grundausrichtung wirksam sind.", tints[4 % tints.size]), lp(10))
             c.addView(tintTile("Sie kann dadurch Zusammenhänge erklären, die bei einer eindimensionalen Typisierung zunächst widersprüchlich oder schwer einzuordnen erscheinen.", tints[5 % tints.size]), lp(10))
             c.addView(tintTile("Besonders interessant wird dabei die Reihenfolge der drei Typen: Sie eröffnet die Möglichkeit, zwischen der grundlegenden Orientierung, ihrer unmittelbaren Nuancierung und einer ergänzenden Persönlichkeitsfärbung zu unterscheiden.", tints[6 % tints.size]), lp(10))
-            c.addView(tintTile("Dreidimensional lädt dazu ein, den Menschen nicht auf eine einzelne Typenbeschreibung zu reduzieren, sondern ihn als Zusammenspiel mehrerer innerer Kräfte zu betrachten. Nicht als Ersatz für die klassische Enneagramm-Lehre, sondern als Erweiterung – mit dem Ziel, die Vielschichtigkeit menschlicher Persönlichkeit differenzierter zu verstehen.", tints[7 % tints.size]), lp(10))
+            c.addView(tintTile("3D-Enneagramm lädt dazu ein, den Menschen nicht auf eine einzelne Typenbeschreibung zu reduzieren, sondern ihn als Zusammenspiel mehrerer innerer Kräfte zu betrachten. Nicht als Ersatz für die klassische Enneagramm-Lehre, sondern als Erweiterung – mit dem Ziel, die Vielschichtigkeit menschlicher Persönlichkeit differenzierter zu verstehen.", tints[7 % tints.size]), lp(10))
         })
     }
 

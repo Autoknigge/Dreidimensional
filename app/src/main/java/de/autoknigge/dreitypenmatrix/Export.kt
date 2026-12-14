@@ -38,7 +38,7 @@ object Export {
     }
 
     fun plainText(items: List<Item>, title: String): String =
-        (listOf(title) + items.map { it.text }).joinToString("\n\n") + "\n\nDreidimensional – eine Idee von autoknigge.de"
+        (listOf(title) + items.map { it.text }).joinToString("\n\n") + "\n\n3D-Enneagramm – eine Idee von autoknigge.de"
 
     fun sendText(ctx: Context, subject: String, text: String) {
         val i = Intent(Intent.ACTION_SEND).apply {
@@ -59,11 +59,11 @@ object Export {
         ctx.startActivity(Intent.createChooser(i, "PDF senden an"))
     }
 
-    private fun safeName(s: String) = s.replace(Regex("[^A-Za-z0-9ÄÖÜäöüß_-]+"), "_").trim('_').take(60).ifEmpty { "Dreidimensional" }
+    private fun safeName(s: String) = s.replace(Regex("[^A-Za-z0-9ÄÖÜäöüß_-]+"), "_").trim('_').take(60).ifEmpty { "3D-Enneagramm" }
 
     fun createPdf(ctx: Context, title: String, items: List<Item>): File {
         val dir = File(ctx.cacheDir, "pdf").apply { mkdirs(); listFiles()?.forEach { it.delete() } }
-        val file = File(dir, "Dreidimensional_${safeName(title)}.pdf")
+        val file = File(dir, "3D-Enneagramm_${safeName(title)}.pdf")
         val pw = 595; val ph = 842; val m = 46; val footer = 30
         val doc = PdfDocument()
         var pageNo = 0
@@ -114,7 +114,7 @@ object Export {
 
     private fun drawFooter(p: PdfDocument.Page, pw: Int, ph: Int, no: Int) {
         val paint = TextPaint(TextPaint.ANTI_ALIAS_FLAG).apply { color = 0xFF777777.toInt(); textSize = 8.5f }
-        p.canvas.drawText("Dreidimensional – eine Idee von autoknigge.de", 46f, (ph - 20).toFloat(), paint)
+        p.canvas.drawText("3D-Enneagramm – eine Idee von autoknigge.de", 46f, (ph - 20).toFloat(), paint)
         p.canvas.drawText("Seite $no", (pw - 46 - 40).toFloat(), (ph - 20).toFloat(), paint)
     }
 }

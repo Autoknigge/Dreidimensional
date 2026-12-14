@@ -1,6 +1,6 @@
-# Store-Texte – Dreidimensional (Version 1.1)
+# Store-Texte – 3D-Enneagramm (Version 1.1)
 
-**App-Name (max. 30):** Dreidimensional – Enneagramm
+**App-Name (max. 30):** 3D-Enneagramm
 
 **Kurzbeschreibung (max. 80):** Enneagramm-Matrix – 27 Konstellationen, 162 Varianten
 
@@ -10,7 +10,7 @@
 
 ## Langbeschreibung
 
-Dreidimensional ist das Nachschlagewerk zur Enneagramm-Matrix: 27 Konstellationen aus je drei Zahlen, jeweils mit sechs Reihenfolgen, zusammen 162 Varianten.
+3D-Enneagramm ist das Nachschlagewerk zur Enneagramm-Matrix: 27 Konstellationen aus je drei Zahlen, jeweils mit sechs Reihenfolgen, zusammen 162 Varianten.
 
 Jeder Mensch trägt Anteile aus Herz, Kopf und Bauch in sich. Die App zeigt, wie sich je eine Zahl aus Herz (2, 3, 4), Kopf (5, 6, 7) und Bauch (8, 9, 1) zu einem Gesamtbild verbinden – und wie sich das Bild verändert, je nachdem, welches Zentrum zuerst reagiert.
 
