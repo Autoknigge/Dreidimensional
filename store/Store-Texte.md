@@ -28,6 +28,8 @@ Kostenlos dank Werbung: Die App zeigt ein Banner am unteren Rand, beim Start ein
 
 Das Enneagramm ist ein Modell zur Selbstreflexion und Orientierung. Das Ergebnis ist eine Einladung zum Prüfen, kein Etikett und keine Diagnose. Die App ersetzt keine ärztliche, psychologische oder therapeutische Beratung.
 
+Logo und Grafiken wurden mit KI erstellt.
+
 Eine Idee von autoknigge.de
 
 ## Was ist neu (max. 500 Zeichen)
@@ -35,6 +37,7 @@ Eine Idee von autoknigge.de
 Erste Version: 27 Konstellationen und 162 Varianten der Enneagramm-Matrix zum Nachschlagen, mit Suche, Übersicht nach Hauptfixierung, 5-Minuten-Test sowie Senden und PDF-Export. Kostenlos mit Werbung.
 
 ## Grafiken
+- Hinweis: Logo und Grafiken sind KI-erstellt (in Langbeschreibung und App vermerkt)
 - App-Symbol 512 × 512: store/icon-512.png
 - Funktionsgrafik 1024 × 500: store/feature-graphic-1024x500.png
 - Screenshots: bitte vom Handy aufnehmen (mindestens 2, Hochformat)

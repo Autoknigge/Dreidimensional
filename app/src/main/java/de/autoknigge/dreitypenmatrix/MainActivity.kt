@@ -353,6 +353,7 @@ class MainActivity : AppCompatActivity() {
             c.addView(tintTile("Sie kann dadurch Zusammenhänge erklären, die bei einer eindimensionalen Typisierung zunächst widersprüchlich oder schwer einzuordnen erscheinen.", tints[5 % tints.size]), lp(10))
             c.addView(tintTile("Besonders interessant wird dabei die Reihenfolge der drei Typen: Sie eröffnet die Möglichkeit, zwischen der grundlegenden Orientierung, ihrer unmittelbaren Nuancierung und einer ergänzenden Persönlichkeitsfärbung zu unterscheiden.", tints[6 % tints.size]), lp(10))
             c.addView(tintTile("3D-Enneagramm lädt dazu ein, den Menschen nicht auf eine einzelne Typenbeschreibung zu reduzieren, sondern ihn als Zusammenspiel mehrerer innerer Kräfte zu betrachten. Nicht als Ersatz für die klassische Enneagramm-Lehre, sondern als Erweiterung – mit dem Ziel, die Vielschichtigkeit menschlicher Persönlichkeit differenzierter zu verstehen.", tints[7 % tints.size]), lp(10))
+            c.addView(text("Logo und Grafiken dieser App wurden mit KI erstellt.", 12f, DIM), lp(10))
         })
     }
 
