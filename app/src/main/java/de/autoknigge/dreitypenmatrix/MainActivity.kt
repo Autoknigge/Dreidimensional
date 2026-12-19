@@ -301,12 +301,12 @@ class MainActivity : AppCompatActivity() {
             }, FrameLayout.LayoutParams(MATCH, WRAP))
             val bn = versionName.substringAfterLast('.').takeLast(3)
             if (bn.isNotEmpty()) {
-                val tv = text(bn, 10f, Color.parseColor("#F2C94C")).apply { maxLines = 1; gravity = Gravity.CENTER_HORIZONTAL }
-                val vlp = FrameLayout.LayoutParams(dp(30), WRAP, Gravity.BOTTOM or Gravity.START).apply { bottomMargin = dp(3) }
+                val tv = text(bn, 12f, Color.parseColor("#F2C94C")).apply { maxLines = 1; gravity = Gravity.CENTER_HORIZONTAL }
+                val vlp = FrameLayout.LayoutParams(dp(30), WRAP, Gravity.BOTTOM or Gravity.START).apply { bottomMargin = dp(9) }
                 kopf.addView(tv, vlp)
                 // unter dem "3D" ganz unten unter der Welle (Mitte bei ca. 69 % der Breite)
                 kopf.addOnLayoutChangeListener { v, l, _, r, _, _, _, _, _ ->
-                    val m = ((r - l) * 0.69f).toInt() - dp(15)
+                    val m = ((r - l) * 0.69f).toInt() - dp(15) - dp(19)
                     if (vlp.leftMargin != m) { vlp.leftMargin = m; tv.layoutParams = vlp }
                 }
             }
