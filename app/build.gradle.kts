@@ -44,7 +44,7 @@ android {
         }.getOrDefault(0)
         val step = (commits - 1).coerceAtLeast(0)
         versionCode = 100 + commits
-        versionName = "1.1"
+        versionName = "1.$commits"
     }
 
     signingConfigs {

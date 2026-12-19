@@ -293,17 +293,23 @@ class MainActivity : AppCompatActivity() {
         back.clear()
         screen("", null, { c ->
             val versionName = try { packageManager.getPackageInfo(packageName, 0).versionName ?: "" } catch (e: Exception) { "" }
-            val kopf = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; clipChildren = false }
+            val kopf = FrameLayout(this).apply { clipChildren = false }
             kopf.addView(android.widget.ImageView(this).apply {
                 setImageResource(R.drawable.logo_quer); adjustViewBounds = true
                 scaleType = android.widget.ImageView.ScaleType.FIT_CENTER
                 contentDescription = "3D-Enneagramm – 162 Enneagramm-Varianten"
-            }, LinearLayout.LayoutParams(0, WRAP, 1f))
-            val ver = FrameLayout(this).apply { clipChildren = false }
-            ver.addView(text("Version $versionName", 12f, DIM).apply {
-                gravity = Gravity.CENTER; rotation = 270f; maxLines = 1
-            }, FrameLayout.LayoutParams(dp(120), dp(28), Gravity.CENTER))
-            kopf.addView(ver, LinearLayout.LayoutParams(dp(28), dp(120)))
+            }, FrameLayout.LayoutParams(MATCH, WRAP))
+            val bn = versionName.substringAfterLast('.').takeLast(3)
+            if (bn.isNotEmpty()) {
+                val tv = text(bn, 10f, Color.parseColor("#F2C94C")).apply { maxLines = 1; gravity = Gravity.CENTER_HORIZONTAL }
+                val vlp = FrameLayout.LayoutParams(dp(30), WRAP, Gravity.BOTTOM or Gravity.START).apply { bottomMargin = dp(3) }
+                kopf.addView(tv, vlp)
+                // unter dem "3D" ganz unten unter der Welle (Mitte bei ca. 69 % der Breite)
+                kopf.addOnLayoutChangeListener { v, l, _, r, _, _, _, _, _ ->
+                    val m = ((r - l) * 0.69f).toInt() - dp(15)
+                    if (vlp.leftMargin != m) { vlp.leftMargin = m; tv.layoutParams = vlp }
+                }
+            }
             c.addView(kopf, lp(6))
             c.addView(bigButton("💡", "Warum 3D-Enneagramm?", "Eine kurze Einleitung") { push { showTritypeHome() }; showTritypeIntro() }, lp(16))
             c.addView(bigButton("🔍", "Suchen", "Zahl, Name oder Stichwort") { push { showTritypeHome() }; showTritypeSearch() }, lp(10))
