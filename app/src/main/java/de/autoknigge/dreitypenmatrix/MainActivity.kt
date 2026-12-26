@@ -112,20 +112,30 @@ class MainActivity : AppCompatActivity() {
 
     private fun lp(top: Int = 0) = LinearLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(top) }
 
+    // 3D-Kacheln wie im PDF-Profi: Farbe der Reihe nach (gelb, amber, rot, braun, oliv, grün, ocker)
+    private var tileN = 0
+    private val TILE_BG = intArrayOf(R.drawable.bg_tile_yellow, R.drawable.bg_tile_amber, R.drawable.bg_tile_red, R.drawable.bg_tile_brown,
+        R.drawable.bg_tile_olive, R.drawable.bg_tile_gruen, R.drawable.bg_tile_ocker)
+    private val TILE_DARK = booleanArrayOf(true, true, false, false, false, false, false)
+
     private fun bigButton(icon: String, title: String, sub: String, onClick: () -> Unit): View = LinearLayout(this).apply {
+        val n = tileN++ % TILE_BG.size
+        val dark = TILE_DARK[n]
+        val c1 = Color.parseColor(if (dark) "#2A1A06" else "#FFE9A0")
+        val c2 = Color.parseColor(if (dark) "#3A2509" else "#FFDC94")
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
-        setBackgroundResource(R.drawable.bg_kachel)
+        setBackgroundResource(TILE_BG[n])
         minimumHeight = dp(64)
         setPadding(dp(16), dp(6), dp(20), dp(11))
         isClickable = true
         setOnClickListener { onClick() }
-        addView(text(icon, if (icon.length > 2) 15f else 26f, if (icon.length > 2) GOLD else INK, icon.length > 2).apply { gravity = Gravity.CENTER }, LinearLayout.LayoutParams(dp(if (icon.length > 2) 52 else 48), WRAP))
+        addView(text(icon, if (icon.length > 2) 15f else 26f, if (icon.length > 2) c1 else c1, icon.length > 2).apply { gravity = Gravity.CENTER }, LinearLayout.LayoutParams(dp(if (icon.length > 2) 52 else 48), WRAP))
         val col = LinearLayout(this@MainActivity).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(10), 0, 0, 0) }
-        col.addView(text(title, 17f, INK, true))
-        if (sub.isNotEmpty()) col.addView(text(sub, 13f, DIM))
+        col.addView(text(title, 17f, c1, true))
+        if (sub.isNotEmpty()) col.addView(text(sub, 13f, c2))
         addView(col, LinearLayout.LayoutParams(0, WRAP, 1f))
-        addView(text("›", 24f, GOLD, true))
+        addView(text("›", 24f, c1, true))
     }
 
     /** Titelkachel (orange wie „Optimales Ladefenster“ in der Solarprognose) mit den drei Zahlen und dem Namen. */
@@ -290,6 +300,7 @@ class MainActivity : AppCompatActivity() {
     private fun showHome() = showTritypeHome()
 
     private fun showTritypeHome() {
+        tileN = 0
         back.clear()
         screen("", null, { c ->
             val versionName = try { packageManager.getPackageInfo(packageName, 0).versionName ?: "" } catch (e: Exception) { "" }
