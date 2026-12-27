@@ -707,6 +707,10 @@ class MainActivity : AppCompatActivity() {
                 if (variant.lead.isNotEmpty()) c.addView(text("Grundausrichtung: ${variant.lead}" + (if (variant.leadText.isNotEmpty()) ". ${variant.leadText}" else ""), 13f, DIM), lp(10))
                 if (variant.second.isNotEmpty()) c.addView(text("Zweite Zahl (${d[1]}): ${variant.second}", 13f, DIM), lp(4))
             }
+            // Native Anzeige (nur mit Einwilligung und wenn geladen)
+            val adSlot = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+            c.addView(adSlot, lp(16))
+            if (::adManager.isInitialized) adManager.loadNative(adSlot, GOLD, INK, PANEL)
             val (flow, perPos) = Tritype.nuance(d)
             c.addView(text("Was deine Reihenfolge ändert", 13f, GOLD, true), lp(18))
             c.addView(text(flow, 14f, INK), lp(4))
