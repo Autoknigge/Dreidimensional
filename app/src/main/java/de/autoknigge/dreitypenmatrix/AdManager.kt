@@ -222,7 +222,7 @@ class AdManager(
         if (!UserMessagingPlatform.getConsentInformation(activity).canRequestAds()) return
         AdLoader.Builder(activity, BuildConfig.ADMOB_NATIVE_ID)
             .forNativeAd { ad ->
-                if (activity.isDestroyed || activity.isFinishing) { ad.destroy(); return@forNativeAd }
+                if (activity.isDestroyed || activity.isFinishing || !container.isAttachedToWindow) { ad.destroy(); return@forNativeAd }
                 nativeAd?.destroy()
                 nativeAd = ad
                 container.removeAllViews()
