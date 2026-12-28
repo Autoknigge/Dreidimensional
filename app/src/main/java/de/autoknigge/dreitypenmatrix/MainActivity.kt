@@ -237,6 +237,13 @@ class MainActivity : AppCompatActivity() {
         return root
     }
 
+    /** Platz für eine native Anzeige am Ende einer Seite; Abstand gegen versehentliches Antippen. */
+    private fun nativeSlot(c: LinearLayout) {
+        val slot = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        c.addView(slot, lp(28))
+        if (::adManager.isInitialized) adManager.loadNative(slot, GOLD, INK, PANEL)
+    }
+
     // ------------------------------------------------------------------ Tritype
 
     // Farben der Typ-Kreise aus dem Buch (Seite 58): hell / dunkel
@@ -342,6 +349,7 @@ class MainActivity : AppCompatActivity() {
                 }, lp(8))
             }
             c.addView(text("Eigene Forschung und Zusammenstellung von Marc Krekler aus einem breiten Informationsfeld. Das Enneagramm ist ein Modell zur Selbstreflexion und Orientierung, keine Diagnose.", 11f, DIM), lp(22))
+            nativeSlot(c)
         })
     }
 
@@ -506,6 +514,7 @@ class MainActivity : AppCompatActivity() {
                 override fun afterTextChanged(s: Editable?) { render() }
             })
             render()
+            nativeSlot(c)
         })
     }
 
@@ -598,6 +607,7 @@ class MainActivity : AppCompatActivity() {
                 }
             }
             render()
+            nativeSlot(c)
         })
     }
 
